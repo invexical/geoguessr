@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>World Guesser</title>
+  <title>Crossroads</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,600;0,700;1,700;1,800;1,900&display=swap" rel="stylesheet" />
@@ -83,7 +83,7 @@
 
   /* ---------- home ---------- */
   #homeScreen { position: relative; min-height: 100vh; overflow: hidden; }
-  .home-menu { position: relative; z-index: 3; min-height: 100vh; padding: 90px clamp(24px, 3.4vw, 64px) 110px; display: flex; flex-direction: column; justify-content: center; max-width: 640px; }
+  .home-menu { position: relative; z-index: 3; min-height: 100vh; padding: 90px clamp(24px, 3.4vw, 64px) 110px; display: flex; flex-direction: column; justify-content: center; max-width: 640px; pointer-events: none; }
   .menu-item {
     display: block; background: none; border: 0; padding: 0; margin: 0; text-align: left;
     font-family: var(--display); font-style: italic; font-weight: 900; text-transform: uppercase;
@@ -95,15 +95,15 @@
   .menu-item:disabled { opacity: .35; }
   .continue { margin-top: 38px; }
   .continue-label { font-size: 16px; color: #e6e2ff; margin-bottom: 10px; }
-  .setting-chip { display: flex; align-items: center; gap: 12px; background: none; border: 0; padding: 4px 0; text-align: left; }
+  .setting-chip { display: flex; align-items: center; gap: 12px; background: none; border: 0; padding: 4px 0; text-align: left; width: fit-content; pointer-events: auto; }
   .setting-chip svg { width: 24px; height: 30px; flex: none; filter: drop-shadow(0 2px 6px rgba(255,200,0,.4)); }
   .setting-chip strong { display: block; font-size: 15px; letter-spacing: .03em; text-transform: uppercase; }
   .setting-chip small { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
   .setting-chip:hover strong { text-decoration: underline; }
   .globe-wrap { position: absolute; z-index: 1; right: clamp(16px, 9vw, 170px); top: 50%; width: min(46vw, 62vh, 620px); aspect-ratio: 1; transform: translateY(-50%); filter: drop-shadow(0 0 60px rgba(120,150,255,.35)); }
   .globe-wrap canvas { width: 100%; height: 100%; display: block; }
-  .globe-wrap:before { content: ""; position: absolute; inset: -6%; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.0) 55%, rgba(150,170,255,.22) 66%, transparent 72%); }
-  .globe-pin { position: absolute; z-index: 2; width: 21%; right: 8%; top: -9%; animation: bob 3.2s ease-in-out infinite; filter: drop-shadow(0 12px 14px rgba(0,0,0,.35)); }
+  .globe-wrap:before { content: ""; pointer-events: none; position: absolute; inset: -6%; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.0) 55%, rgba(150,170,255,.22) 66%, transparent 72%); }
+  .globe-pin { pointer-events: none; position: absolute; z-index: 2; width: 21%; right: 8%; top: -9%; animation: bob 3.2s ease-in-out infinite; filter: drop-shadow(0 12px 14px rgba(0,0,0,.35)); }
   @keyframes bob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-12px) rotate(2deg); } }
   .home-links { position: absolute; z-index: 4; left: clamp(24px, 3.4vw, 64px); bottom: 26px; display: flex; gap: 22px; }
   .home-link { background: none; border: 0; color: #fff; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13px; letter-spacing: .02em; text-transform: uppercase; opacity: .92; padding: 4px; }
@@ -168,7 +168,7 @@
   .round-btn svg { width: 18px; height: 18px; }
 
   /* multiplayer leaderboard */
-  .live-leaderboard { position: absolute; z-index: 850; top: 14px; left: 14px; width: 210px; max-height: min(34vh, 280px); overflow: hidden; border: 1px solid rgba(255,255,255,.2); border-radius: 12px; background: rgba(16, 13, 50, .78); box-shadow: 0 12px 34px rgba(0,0,0,.3); backdrop-filter: blur(12px); }
+  .live-leaderboard { position: absolute; z-index: 850; top: 58px; left: 14px; width: 210px; max-height: min(34vh, 280px); overflow: hidden; border: 1px solid rgba(255,255,255,.2); border-radius: 12px; background: rgba(16, 13, 50, .78); box-shadow: 0 12px 34px rgba(0,0,0,.3); backdrop-filter: blur(12px); }
   .live-leaderboard-head { display: flex; justify-content: space-between; padding: 9px 12px; border-bottom: 1px solid rgba(255,255,255,.12); font-size: 10px; font-weight: 800; letter-spacing: .12em; color: var(--yellow); }
   .live-leaderboard-body { max-height: calc(min(34vh, 280px) - 36px); overflow: auto; padding: 3px 0; }
   .live-rank { display: grid; grid-template-columns: 20px 1fr auto; gap: 7px; align-items: center; padding: 6px 10px; font-size: 11px; border-bottom: 1px solid rgba(255,255,255,.05); }
@@ -211,7 +211,115 @@
   .time-up-overlay.show { animation: timeUpIn 1.7s cubic-bezier(.16,1,.3,1) both; }
   @keyframes timeUpIn { 0% { opacity: 0; transform: translate(-50%, -35%) scale(.8); } 18% { opacity: 1; transform: translate(-50%, -50%) scale(1.04); } 65% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -58%) scale(1.02); } }
 
+  /* ---------- globe dragging ---------- */
+  .globe-wrap canvas { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .globe-wrap.dragging canvas { cursor: grabbing; }
+  .menu-item, .status-line { pointer-events: auto; }
+  .drag-hint { position: absolute; left: 50%; bottom: -34px; transform: translateX(-50%); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 800; color: rgba(255,255,255,.55); pointer-events: none; white-space: nowrap; transition: opacity .4s; }
+  .globe-wrap.touched .drag-hint { opacity: 0; }
+
+  /* ---------- back buttons ---------- */
+  .header-left { display: flex; align-items: center; gap: 16px; }
+  .back-btn { display: inline-flex; align-items: center; gap: 7px; border: 1px solid rgba(255,255,255,.3); border-radius: 10px; padding: 8px 15px 8px 11px; background: rgba(20, 16, 60, .6); backdrop-filter: blur(8px); font-style: italic; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; font-size: 13px; line-height: 1; box-shadow: 0 6px 18px rgba(0,0,0,.28); transition: transform .15s ease, background .15s ease; }
+  .back-btn:hover { background: rgba(108, 71, 224, .9); transform: translateX(-2px); }
+  .back-btn[hidden] { display: none !important; }
+  .back-btn .chev { font-size: 20px; line-height: .8; font-style: normal; margin-top: -2px; }
+  .game-back { position: absolute; z-index: 1200; top: 12px; left: 14px; }
+
+  /* ---------- settings form ---------- */
+  .check { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 14px; font-weight: 700; letter-spacing: 0; text-transform: none; color: #fff; cursor: pointer; }
+  .check input { width: 18px; height: 18px; flex: none; accent-color: #6c47e0; }
+  .modal h3 { margin: 4px 0 0; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--yellow); font-weight: 800; }
+  .modal-scroll { max-height: calc(100vh - 36px); overflow: auto; }
+  input.invalid { border-color: #ff6a80; box-shadow: 0 0 0 3px rgba(255,106,128,.2); }
+  .hint-line { margin-top: 6px; font-size: 11px; color: var(--muted); }
+
+  /* ---------- duel (1v1 health) HUD ---------- */
+  .duel-hud { position: absolute; z-index: 1190; top: 64px; left: 50%; transform: translateX(-50%); width: min(880px, calc(100vw - 28px)); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: start; gap: 14px; pointer-events: none; }
+  .duel-hud[hidden] { display: none; }
+  .duel-side { position: relative; display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .duel-side.them { flex-direction: row-reverse; text-align: right; }
+  .duel-avatar { width: 46px; height: 46px; flex: none; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-style: italic; font-size: 21px; border: 3px solid #fff; box-shadow: 0 5px 16px rgba(0,0,0,.45); text-transform: uppercase; }
+  .duel-side.me .duel-avatar { background: linear-gradient(145deg, #7c5aee, #4d30b3); }
+  .duel-side.them .duel-avatar { background: linear-gradient(145deg, #ff6a80, #c2203f); }
+  .duel-body { flex: 1; min-width: 0; }
+  .duel-name { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; text-shadow: 0 1px 4px #000; white-space: nowrap; }
+  .duel-side.them .duel-name { justify-content: flex-end; }
+  .duel-name > span:first-child { overflow: hidden; text-overflow: ellipsis; }
+  .duel-flag { display: none; font-style: normal; font-size: 9px; letter-spacing: .08em; padding: 2px 7px; border-radius: 999px; background: var(--yellow); color: #2a2250; flex: none; }
+  .duel-flag.show { display: inline-block; }
+  .duel-bar { position: relative; height: 24px; margin-top: 4px; border-radius: 999px; background: rgba(12, 10, 44, .78); border: 2px solid rgba(255,255,255,.88); overflow: hidden; box-shadow: 0 5px 16px rgba(0,0,0,.4); }
+  .duel-bar i { position: absolute; top: 0; bottom: 0; left: 0; width: 100%; background: linear-gradient(180deg, #8be05a, #4fa626); transition: width 1s cubic-bezier(.2,.8,.2,1), background .4s; }
+  .duel-side.them .duel-bar i { left: auto; right: 0; background: linear-gradient(180deg, #ff8a9a, #d62e4c); }
+  .duel-bar i.low { background: linear-gradient(180deg, #ffd35a, #e59a12) !important; }
+  .duel-bar b { position: relative; display: block; text-align: center; font-size: 13px; font-weight: 900; font-style: italic; line-height: 20px; font-variant-numeric: tabular-nums; text-shadow: 0 1px 3px rgba(0,0,0,.7); }
+  .dmg-pop { position: absolute; top: 18px; font-size: 24px; font-weight: 900; font-style: italic; color: #ff8a9a; text-shadow: 0 2px 8px #000; opacity: 0; pointer-events: none; z-index: 2; }
+  .duel-side.me .dmg-pop { left: 60px; } .duel-side.them .dmg-pop { right: 60px; }
+  .dmg-pop.show { animation: dmgPop 2.4s ease both; }
+  @keyframes dmgPop { 0% { opacity: 0; transform: translateY(6px) scale(.8); } 12% { opacity: 1; transform: translateY(26px) scale(1.2); } 75% { opacity: 1; transform: translateY(34px) scale(1); } 100% { opacity: 0; transform: translateY(54px); } }
+  .duel-mid { display: flex; flex-direction: column; align-items: center; gap: 5px; padding-top: 2px; }
+  .duel-timer { padding: 6px 20px; min-width: 92px; text-align: center; background: linear-gradient(180deg, #7c5aee, #5a3bc8); border-radius: 8px; font-size: 20px; font-weight: 900; font-style: italic; font-variant-numeric: tabular-nums; transform: skewX(-10deg); box-shadow: 0 8px 22px rgba(20,8,70,.45); }
+  .duel-timer > span { display: inline-block; transform: skewX(10deg); }
+  .duel-timer.urgent { background: linear-gradient(180deg, #ff6a80, #d62e4c); animation: timerPulse .8s ease-in-out infinite alternate; }
+  .duel-mult { font-size: 11px; font-weight: 800; letter-spacing: .1em; color: var(--yellow); text-shadow: 0 1px 4px #000; text-transform: uppercase; white-space: nowrap; }
+  .game-stage.duel-mode .hud-timer { display: none; }
+  .game-stage.duel-mode .game-status { top: 138px; }
+  .game-stage.duel-mode .live-leaderboard { display: none !important; }
+  .game-stage.duel-mode .control-hint { bottom: 76px; }
+
+  /* ---------- finish screen + breakdown ---------- */
+  #finishScreen { min-height: 100vh; padding: 84px clamp(14px, 2.5vw, 36px) 56px; }
+  .finish-wrap { max-width: 1240px; margin: 0 auto; display: grid; gap: 16px; }
+  .finish-wrap .panel { max-width: none; margin: 0; }
+  .finish-top { padding: 26px 26px 22px; }
+  .finish-top h2 { margin: 6px 0 2px; }
+  .finish-top .finish-total { font-size: clamp(48px, 8vw, 78px); }
+  .finish-top .btn-row { justify-content: center; }
+  .result-banner { display: inline-block; margin: 6px 0 2px; padding: 6px 22px; border-radius: 10px; transform: skewX(-10deg); font-size: 26px; font-weight: 900; font-style: italic; letter-spacing: .08em; text-transform: uppercase; }
+  .result-banner > span { display: inline-block; transform: skewX(10deg); }
+  .result-banner.win { background: linear-gradient(180deg, #7ccf4a, #3f9a22); } .result-banner.lose { background: linear-gradient(180deg, #ff6a80, #c2203f); } .result-banner.draw { background: linear-gradient(180deg, #7c5aee, #4d30b3); }
+  .stat-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 16px 0 4px; }
+  .stat { min-width: 118px; padding: 10px 16px; border-radius: 12px; background: rgba(10, 8, 40, .5); border: 1px solid var(--line); }
+  .stat strong { display: block; font-size: 20px; font-style: italic; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .stat span { font-size: 10px; letter-spacing: .12em; color: var(--muted); font-weight: 800; text-transform: uppercase; }
+  .breakdown { display: grid; grid-template-columns: minmax(300px, 420px) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .round-list { display: flex; flex-direction: column; gap: 8px; max-height: 700px; overflow: auto; padding: 14px; }
+  .list-title { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 2px 2px 6px; font-weight: 900; font-style: italic; text-transform: uppercase; letter-spacing: .06em; }
+  .round-card { display: block; width: 100%; text-align: left; border: 1px solid var(--line); background: rgba(10, 8, 40, .45); border-radius: 12px; padding: 11px 13px; transition: background .15s ease, border-color .15s ease, transform .15s ease; }
+  .round-card:hover { background: rgba(108, 71, 224, .35); transform: translateX(2px); }
+  .round-card.active { border-color: #a18dff; background: rgba(108, 71, 224, .5); }
+  .round-card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-weight: 800; }
+  .round-card-head .pts { color: var(--yellow); font-style: italic; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .round-card-sub { margin-top: 4px; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .round-bar { height: 6px; border-radius: 999px; background: rgba(255,255,255,.12); margin-top: 8px; overflow: hidden; }
+  .round-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #7ccf4a, #fecd19); }
+  .tag { display: inline-block; font-size: 9px; font-weight: 900; letter-spacing: .08em; padding: 2px 7px; border-radius: 999px; background: rgba(255,255,255,.16); text-transform: uppercase; margin-left: 6px; vertical-align: 1px; }
+  .tag.warn { background: rgba(255, 106, 128, .35); } .tag.good { background: rgba(124, 207, 74, .35); }
+  .break-map-card { padding: 12px; position: sticky; top: 14px; }
+  .break-toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin: 0 2px 10px; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 11px; color: var(--muted); font-weight: 700; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+  #breakMap { width: 100%; height: min(640px, 68vh); min-height: 360px; border-radius: 12px; overflow: hidden; background: #dbe4df; }
+  .btn.small-btn { padding: 8px 13px; font-size: 12px; }
+  .duel-table td.dmg { color: #ff8a9a; font-weight: 800; }
+
+  /* keep the result map's zoom buttons clear of the Leave button */
+  .map-wrap.result .leaflet-top.leaflet-left { margin-top: 56px; }
+
+  /* ---------- error banner (small, corner-pinned, never blocks the game) ---------- */
+  #wgDiag { position: fixed; left: 12px; bottom: 12px; z-index: 99999; width: min(420px, calc(100vw - 24px)); max-height: 110px; overflow: auto; padding: 9px 34px 9px 12px; border-radius: 10px; background: rgba(74, 16, 32, .94); border: 1px solid #ff6a80; color: #fff; font: 12px/1.45 system-ui, sans-serif; word-break: break-word; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+  #wgDiag[hidden] { display: none; }
+  #wgDiag button { position: absolute; top: 5px; right: 6px; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.18); color: #fff; font-size: 12px; line-height: 22px; text-align: center; }
+  #wgDiag div + div { margin-top: 6px; }
+
   @media (max-width: 900px) {
+    .breakdown { grid-template-columns: 1fr; }
+    .break-map-card { position: static; order: -1; }
+    .round-list { max-height: none; }
+    .duel-hud { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; }
+    .duel-avatar { width: 36px; height: 36px; font-size: 16px; }
+    .duel-timer { min-width: 70px; font-size: 16px; padding: 5px 12px; }
+    .dmg-pop { font-size: 18px; }
     .globe-wrap { right: -8%; width: 70vw; opacity: .55; }
     .setup-note { display: none; }
     .live-leaderboard { width: 160px; }
@@ -224,16 +332,19 @@
     .map-wrap { --bw: 150px; --bh: 108px; right: 8px; bottom: 10px; } .map-wrap.lvl2 { --bw: 210px; --bh: 150px; } .map-wrap.lvl3 { --bw: 270px; --bh: 190px; }
     .guess-btn { font-size: 10px; padding: 10px 6px; letter-spacing: .04em; } .guess-btn.ready { font-size: 13px; }
     .control-hint { display: none; } .side-controls { left: 8px; bottom: 12px; } .round-btn { width: 36px; height: 36px; }
-    .live-leaderboard { width: 140px; top: 8px; left: 8px; max-height: 24vh; } .round-result { bottom: 12px; padding: 12px; }
+    .live-leaderboard { width: 140px; top: 52px; left: 8px; max-height: 24vh; } .round-result { bottom: 12px; padding: 12px; }
   }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
   </style>
 </head>
 <body>
   <header class="app-header" id="homeHeader">
-    <div class="logo">
-      <svg viewBox="0 0 120 150" aria-hidden="true"><path d="M60 146C60 146 8 88 8 52A52 52 0 0 1 112 52C112 88 60 146 60 146Z" fill="#e5233f"/><circle cx="60" cy="52" r="28" fill="#fff"/></svg>
-      <span>World Guesser</span>
+    <div class="header-left">
+      <button id="backBtn" class="back-btn" type="button" hidden aria-label="Back to home"><span class="chev">‹</span><span>Home</span></button>
+      <div class="logo">
+        <svg viewBox="0 0 120 150" aria-hidden="true"><path d="M60 146C60 146 8 88 8 52A52 52 0 0 1 112 52C112 88 60 146 60 146Z" fill="#e5233f"/><circle cx="60" cy="52" r="28" fill="#fff"/></svg>
+        <span>Crossroads</span>
+      </div>
     </div>
     <label class="profile" for="playerName" title="Your player name">
       <span class="avatar">🧭</span>
@@ -243,8 +354,9 @@
 
   <!-- ===== HOME ===== -->
   <main id="homeScreen" class="screen active">
-    <div class="globe-wrap" aria-hidden="true">
-      <canvas id="globeCanvas" width="1000" height="1000"></canvas>
+    <div class="globe-wrap" id="globeWrap">
+      <canvas id="globeCanvas" width="1000" height="1000" title="Drag to spin the globe" aria-label="Spinning globe. Drag to rotate."></canvas>
+      <div class="drag-hint">Drag to spin</div>
       <svg class="globe-pin" viewBox="0 0 120 150">
         <defs><linearGradient id="pinGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6677"/><stop offset="1" stop-color="#d4122e"/></linearGradient></defs>
         <path d="M60 146C60 146 8 88 8 52A52 52 0 0 1 112 52C112 88 60 146 60 146Z" fill="url(#pinGrad)"/>
@@ -263,7 +375,7 @@
         <div class="continue-label">Game settings:</div>
         <button id="openSettingsBtn" class="setting-chip" type="button">
           <svg viewBox="0 0 24 30" aria-hidden="true"><path d="M14 0 2 17h8l-3 13L22 11h-8z" fill="#fecd19"/></svg>
-          <span><strong id="settingsSummary">5 rounds · 90 seconds</strong><small>Click to change</small></span>
+          <span><strong id="settingsSummary">5 rounds · 90 seconds</strong><small id="settingsSummary2">Click to change</small></span>
         </button>
         <div id="homeStatus" class="status-line" aria-live="polite"></div>
       </div>
@@ -296,6 +408,28 @@
   <main id="gameScreen" class="screen">
     <div class="game-stage" id="gameStage">
       <section class="view-panel"><div id="mly"></div></section>
+
+      <button id="gameBackBtn" class="back-btn game-back" type="button" aria-label="Leave game"><span class="chev">‹</span><span>Leave</span></button>
+
+      <div class="duel-hud" id="duelHud" hidden>
+        <div class="duel-side me">
+          <div class="duel-avatar" id="duelMeAvatar">Y</div>
+          <div class="duel-body">
+            <div class="duel-name"><span id="duelMeName">You</span><em class="duel-flag" id="duelMeFlag">LOCKED IN</em></div>
+            <div class="duel-bar"><i id="duelMeFill"></i><b id="duelMeHp">10,000</b></div>
+          </div>
+          <span class="dmg-pop" id="duelMeDmg"></span>
+        </div>
+        <div class="duel-mid"><div class="duel-timer" id="duelTimer"><span id="duelTimerText">01:30</span></div><div class="duel-mult" id="duelMult"></div></div>
+        <div class="duel-side them">
+          <div class="duel-avatar" id="duelThemAvatar">?</div>
+          <div class="duel-body">
+            <div class="duel-name"><span id="duelThemName">Opponent</span><em class="duel-flag" id="duelThemFlag">LOCKED IN</em></div>
+            <div class="duel-bar"><i id="duelThemFill"></i><b id="duelThemHp">10,000</b></div>
+          </div>
+          <span class="dmg-pop" id="duelThemDmg"></span>
+        </div>
+      </div>
 
       <div class="hud-compass" aria-label="Compass"><div class="compass-track" id="compassTrack"></div><div class="compass-center"></div></div>
       <div class="compass-readout" id="compassHeading">000°</div>
@@ -354,26 +488,57 @@
 
   <!-- ===== FINISH ===== -->
   <main id="finishScreen" class="screen">
-    <div class="panel finish-card">
-      <div class="eyebrow">Game complete</div>
-      <h2 id="finishTitle">Well played!</h2>
-      <div class="finish-total" id="finishTotal">0</div>
-      <div class="muted">total points</div>
-      <div id="finishLeaderboard"></div>
-      <div class="btn-row" style="justify-content:center"><button id="homeBtn" class="btn primary">Back to home</button></div>
+    <div class="finish-wrap">
+      <div class="panel finish-top finish-card">
+        <div class="eyebrow" id="finishEyebrow">Game complete</div>
+        <div id="finishBanner"></div>
+        <h2 id="finishTitle">Well played!</h2>
+        <div class="finish-total" id="finishTotal">0</div>
+        <div class="muted" id="finishTotalLabel">total points</div>
+        <div class="stat-row" id="finishStats"></div>
+        <div id="finishLeaderboard"></div>
+        <div class="btn-row"><button id="homeBtn" class="btn primary">Back to home</button><button id="copyResultsBtn" class="btn">Copy results</button></div>
+      </div>
+      <div class="breakdown" id="breakdown">
+        <div class="panel round-list" id="roundList"></div>
+        <div class="panel break-map-card">
+          <div class="break-toolbar">
+            <div class="legend" id="breakLegend"></div>
+            <button id="breakAllBtn" class="btn small-btn" type="button">All rounds</button>
+          </div>
+          <div id="breakMap"></div>
+        </div>
+      </div>
     </div>
   </main>
 
   <!-- ===== MODALS ===== -->
   <div class="modal-backdrop" id="settingsModal">
-    <div class="modal">
+    <div class="modal modal-scroll">
       <div class="eyebrow">Game settings</div>
       <h2>Round setup</h2>
       <div class="field-row">
-        <div class="field"><label for="roundCount">Rounds</label><select id="roundCount"><option value="3">3 rounds</option><option value="5" selected>5 rounds</option><option value="10">10 rounds</option></select></div>
-        <div class="field"><label for="roundSeconds">Time per round</label><select id="roundSeconds"><option value="45">45 seconds</option><option value="60">60 seconds</option><option value="90" selected>90 seconds</option><option value="120">2 minutes</option></select></div>
+        <div class="field"><label for="roundCount">Rounds</label><input id="roundCount" type="text" inputmode="numeric" autocomplete="off" maxlength="2" value="5" /><div class="hint-line">1 to 50</div></div>
+        <div class="field"><label for="roundSeconds">Time per round</label><input id="roundSeconds" type="text" inputmode="numeric" autocomplete="off" maxlength="7" value="90" placeholder="90 or 1:30" /><div class="hint-line">Seconds, or 1:30. 10 to 3600</div></div>
       </div>
+      <div class="field"><label for="unitsSelect">Distance units</label><select id="unitsSelect"><option value="km">Kilometres</option><option value="mi">Miles</option></select></div>
+      <hr class="divider" />
+      <h3>Duos · 1v1 health duel</h3>
+      <div class="field-row">
+        <div class="field"><label for="duoHealth">Starting health</label><input id="duoHealth" type="text" inputmode="numeric" autocomplete="off" maxlength="6" value="10000" /><div class="hint-line">100 to 100,000</div></div>
+        <div class="field"><label for="duoMaxRounds">Max rounds</label><input id="duoMaxRounds" type="text" inputmode="numeric" autocomplete="off" maxlength="2" value="20" /><div class="hint-line">Game ends at 0 health or here</div></div>
+      </div>
+      <label class="check"><input type="checkbox" id="duoMultipliers" checked /><span>Damage multipliers: +0.5× every round</span></label>
+      <div class="hint-line">The lower scorer loses health equal to the score gap × the multiplier.</div>
       <div class="btn-row"><button class="btn primary" data-close-modal>Done</button></div>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="leaveModal">
+    <div class="modal">
+      <div class="eyebrow" id="leaveEyebrow">Leave game?</div>
+      <h2 id="leaveTitle">Back to home</h2>
+      <div class="muted small" id="leaveText">Your progress in this game will be lost.</div>
+      <div class="btn-row"><button id="leaveConfirmBtn" class="btn primary">Leave game</button><button class="btn" data-close-modal>Keep playing</button></div>
     </div>
   </div>
   <div class="modal-backdrop" id="joinModal">
@@ -393,28 +558,38 @@
         <li>Look around the street view and hunt for clues: signs, road markings, driving side, landscape.</li>
         <li>Hover over the small map (bottom right) to enlarge it, then click to drop your pin.</li>
         <li>Press <strong>Guess</strong> before the timer runs out. The closer you are, the more points (max 5,000).</li>
-        <li>Duos share one team pin. Multiplayer rooms hold up to 20 players.</li>
+        <li>If time runs out, the pin you already placed is submitted automatically.</li>
+        <li><strong>Duos</strong> is a 1v1 duel: you each start with the same health. Each round the lower scorer loses health equal to the score gap (times the multiplier, if enabled). Reach 0 and you lose.</li>
+        <li>Multiplayer rooms hold up to 20 players. Drag the globe on the home screen for fun.</li>
       </ol>
       <div class="btn-row"><button class="btn primary" data-close-modal>Got it</button></div>
     </div>
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <!-- Startup diagnostics: any uncaught error is shown on screen, and a watchdog
-       reports if the main game script never started (e.g. a blocked or broken import). -->
-  <div id="wgDiag" style="display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;max-width:760px;margin:0 auto;padding:12px 14px;border-radius:12px;background:#4a1020;border:1px solid #ff6a80;color:#fff;font:13px/1.5 system-ui,sans-serif;white-space:pre-wrap;word-break:break-word"></div>
+  <!-- Startup diagnostics. Small corner box with a close button. It shows at most three
+       distinct messages, only during startup, ignores harmless browser noise (such as
+       ResizeObserver loop notices) and never stacks, grows or covers the game. -->
+  <div id="wgDiag" role="alert" hidden><button type="button" id="wgDiagClose" aria-label="Dismiss">✕</button><div id="wgDiagBody"></div></div>
   <script>
     (function () {
-      var box = document.getElementById("wgDiag");
-      function show(msg) { box.style.display = "block"; box.textContent += (box.textContent ? "\n\n" : "") + msg; }
-      window.addEventListener("error", function (e) {
-        show("Script error: " + (e.message || "unknown") + (e.filename ? "\n(" + e.filename + ":" + e.lineno + ")" : ""));
-      });
-      window.addEventListener("unhandledrejection", function (e) {
-        var r = e.reason; show("Unhandled error: " + ((r && r.message) || r));
-      });
+      var box = document.getElementById("wgDiag"), body = document.getElementById("wgDiagBody");
+      var seen = {}, shown = 0;
+      document.getElementById("wgDiagClose").addEventListener("click", function () { box.hidden = true; });
+      function noise(msg) { return !msg || /ResizeObserver|^Script error\.?$/i.test(msg); }
+      function show(msg) {
+        msg = String(msg).slice(0, 240);
+        if (window.console) console.warn("[Crossroads]", msg);
+        if (noise(msg) || seen[msg] || shown >= 3) return;
+        if (window.__wgBootAt && Date.now() - window.__wgBootAt > 10000) return; // startup only
+        seen[msg] = true; shown++;
+        var p = document.createElement("div"); p.textContent = msg; body.appendChild(p); box.hidden = false;
+      }
+      window.__wgShowDiag = show;
+      window.addEventListener("error", function (e) { show("Script error: " + (e.message || "unknown")); });
+      window.addEventListener("unhandledrejection", function (e) { var r = e.reason; show("Error: " + ((r && r.message) || r)); });
       setTimeout(function () {
-        if (!window.__wgBooted) show("The game script has not started after 8 seconds. Open the browser console (F12), switch the context dropdown from \"top\" to this frame, and look for the first red error.");
+        if (!window.__wgBooted) show("The game script has not started after 8 seconds. Open the browser console (F12) and look for the first red error.");
       }, 8000);
     })();
   </script>
@@ -432,7 +607,7 @@
           const parsed = JSON.parse(text);
           return parsed && typeof parsed === "object" ? parsed : {};
         } catch (error) {
-          console.error(`World Guesser could not parse its app configuration (${label}):`, error);
+          console.error(`Crossroads could not parse its app configuration (${label}):`, error);
           return null;
         }
       };
@@ -468,13 +643,19 @@
     let startingRoom = false, currentScreen = "home", toastTimer = null, timerHandle = null;
     let roomRef = null, roomCode = null, roomData = null, roomRole = "player";
     let players = [], guesses = [], roundResults = [], roundRef = null, activeRoundNo = 0, loadedPanoRound = 0;
-    let unsubRoom = null, unsubPlayers = null, unsubGuesses = null, unsubResults = null, unsubTeamGuess = null;
-    let teamGuessData = null, processingRound = false;
+    let unsubRoom = null, unsubPlayers = null, unsubGuesses = null, unsubResults = null;
+    let processingRound = false;
     let currentGuess = null, currentTarget = null, currentPanoId = null;
     let soloScore = 0, soloRound = 0, soloRounds = 5, soloDuration = 90, soloDeadline = 0, soloResultVisible = false, soloGuess = null;
     let seenImageIds = new Set(), mapReady = false, timeUpSequence = false;
-    let duoTeamGuessWriting = false, duoTeamGuessWritePromise = Promise.resolve();
     let mapLevel = 1;
+    let roundHistory = [];            // one entry per finished round, used by the end-of-game breakdown
+    let units = "km";
+    let advanceTimer = null, advanceAt = 0;  // duo auto-advance countdown
+    let autoSubmittedRound = 0;       // round number we already auto-submitted for (multiplayer)
+    let breakMap = null, breakLayers = [], breakSelected = "all";
+    let lastDmgRound = 0;
+    let soloGameId = 0, soloBestFor = -1, soloBestIsNew = false, soloBestValue = 0;
 
     const $ = (id) => document.getElementById(id);
     const store = {
@@ -521,20 +702,70 @@
     }
     function getPlayerName() {
       const name = ($("playerName").value || "Player").trim().slice(0, 18) || "Player";
-      store.set("worldGuesserName", name);
+      store.set("crossroadsName", name);
       return name;
     }
     const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
     function openModal(id) { closeModals(); $(id).classList.add("open"); }
     function closeModals() { document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open")); }
+    // ---- settings (all plain text inputs, validated and clamped) ----
+    function clampInt(value, min, max, fallback) {
+      const n = parseInt(String(value ?? "").replace(/[^\d]/g, ""), 10);
+      return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fallback;
+    }
+    // Accepts "90", "1:30", "2m", "2m30", "90s". Returns NaN when it cannot be understood.
+    function parseSecondsStrict(text) {
+      const t = String(text ?? "").trim().toLowerCase();
+      let m;
+      if ((m = t.match(/^(\d+):(\d{1,2})$/))) return Number(m[1]) * 60 + Number(m[2]);
+      if ((m = t.match(/^(\d+)\s*m(?:in(?:ute)?s?)?\s*(?:(\d+)\s*s?(?:ec(?:ond)?s?)?)?$/))) return Number(m[1]) * 60 + Number(m[2] || 0);
+      if ((m = t.match(/^(\d+)\s*s?(?:ec(?:ond)?s?)?$/))) return Number(m[1]);
+      return NaN;
+    }
+    function parseSeconds(text, fallback = 90) {
+      const s = parseSecondsStrict(text);
+      return Number.isFinite(s) ? Math.min(3600, Math.max(10, s)) : fallback;
+    }
+    function getRounds() { return clampInt($("roundCount").value, 1, 50, 5); }
+    function getSeconds() { return parseSeconds($("roundSeconds").value, 90); }
+    function getStartHealth() { return clampInt($("duoHealth").value, 100, 100000, 10000); }
+    function getDuoMaxRounds() { return clampInt($("duoMaxRounds").value, 1, 50, 20); }
+    function getMultipliers() { return Boolean($("duoMultipliers").checked); }
+    function formatSeconds(s) { return s >= 120 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")} min` : `${s} seconds`; }
+    function formatDistance(km) {
+      if (km == null || !Number.isFinite(km)) return "—";
+      if (units === "mi") {
+        const mi = km * 0.621371;
+        return mi < 0.1 ? `${Math.round(mi * 5280).toLocaleString()} ft` : `${mi.toLocaleString(undefined, {minimumFractionDigits: 1, maximumFractionDigits: 1})} mi`;
+      }
+      return km < 1 ? `${Math.round(km * 1000).toLocaleString()} m` : `${km.toLocaleString(undefined, {minimumFractionDigits: 1, maximumFractionDigits: 1})} km`;
+    }
     function updateSettingsSummary() {
-      const r = $("roundCount").value, s = Number($("roundSeconds").value);
-      $("settingsSummary").textContent = `${r} rounds · ${s} seconds`;
-      store.set("worldGuesserRounds", r); store.set("worldGuesserSeconds", String(s));
+      const r = getRounds(), s = getSeconds();
+      $("settingsSummary").textContent = `${r} ${r === 1 ? "round" : "rounds"} · ${formatSeconds(s)}`;
+      $("settingsSummary2").textContent = `Duos: ${getStartHealth().toLocaleString()} HP${getMultipliers() ? " · multipliers on" : ""} · click to change`;
+    }
+    // Writes the clamped values back into the inputs and remembers them.
+    function normalizeSettings() {
+      $("roundCount").value = String(getRounds());
+      $("roundSeconds").value = String(getSeconds());
+      $("duoHealth").value = String(getStartHealth());
+      $("duoMaxRounds").value = String(getDuoMaxRounds());
+      units = $("unitsSelect").value === "mi" ? "mi" : "km";
+      $("unitsSelect").value = units;
+      ["roundCount", "roundSeconds", "duoHealth", "duoMaxRounds"].forEach(id => $(id).classList.remove("invalid"));
+      store.set("crossroadsRounds", $("roundCount").value);
+      store.set("crossroadsSeconds", $("roundSeconds").value);
+      store.set("crossroadsHealth", $("duoHealth").value);
+      store.set("crossroadsDuoRounds", $("duoMaxRounds").value);
+      store.set("crossroadsMult", getMultipliers() ? "1" : "0");
+      store.set("crossroadsUnits", units);
+      updateSettingsSummary();
     }
     function setScreen(name) {
       currentScreen = name;
       closeModals();
+      $("backBtn").hidden = (name === "home" || name === "game");
       document.body.classList.toggle("game-active", name === "game");
       ["homeScreen","lobbyScreen","gameScreen","finishScreen"].forEach(id => $(id).classList.remove("active"));
       const id = ({home:"homeScreen",lobby:"lobbyScreen",game:"gameScreen",finish:"finishScreen"})[name];
@@ -543,7 +774,7 @@
     }
     function imageryReady() {
       return USE_GOOGLE_MAPS
-        ? Boolean(googleMapsReady && window.__worldGuesserGoogleLibraries?.StreetViewService && window.__worldGuesserGoogleLibraries?.StreetViewPanorama)
+        ? Boolean(googleMapsReady && window.__crossroadsGoogleLibraries?.StreetViewService && window.__crossroadsGoogleLibraries?.StreetViewPanorama)
         : Boolean(MAPILLARY_TOKEN && mapillaryAssetsReady);
     }
     function showSetupStatus() {
@@ -565,39 +796,40 @@
     // ------------------------------------------------------------------
     // Pin graphics (used on both Google Maps and Leaflet)
     // ------------------------------------------------------------------
-    function pinSvg(fill = "#e8344e", flag = false) {
-      const glyph = flag
-        ? `<path d="M14.6 11.5v10M14.6 11.8l6.4 2.3-6.4 2.4z" fill="${fill}" stroke="${fill}" stroke-width="1.6" stroke-linejoin="round"/>`
-        : "";
-      return `<svg xmlns="http://www.w3.org/2000/svg" width="34" height="44" viewBox="0 0 34 44"><path d="M17 43C17 43 3 27 3 16.5A14 14 0 0 1 31 16.5C31 27 17 43 17 43Z" fill="${fill}" stroke="#fff" stroke-width="2.5"/><circle cx="17" cy="16.5" r="${flag ? 8 : 5.5}" fill="#fff"/>${glyph}</svg>`;
+    // `flag` draws a little flag (the true location). `label` draws a short text such as a round number.
+    function pinSvg(fill = "#e8344e", flag = false, label = "") {
+      const glyph = label
+        ? `<text x="17" y="21" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="${String(label).length > 1 ? 11 : 13}" fill="${fill}">${escapeHtml(label)}</text>`
+        : (flag ? `<path d="M14.6 11.5v10M14.6 11.8l6.4 2.3-6.4 2.4z" fill="${fill}" stroke="${fill}" stroke-width="1.6" stroke-linejoin="round"/>` : "");
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="34" height="44" viewBox="0 0 34 44"><path d="M17 43C17 43 3 27 3 16.5A14 14 0 0 1 31 16.5C31 27 17 43 17 43Z" fill="${fill}" stroke="#fff" stroke-width="2.5"/><circle cx="17" cy="16.5" r="${(flag || label) ? 8.5 : 5.5}" fill="#fff"/>${glyph}</svg>`;
     }
-    function googlePinIcon(fill, flag = false) {
+    function googlePinIcon(fill, flag = false, label = "") {
       return {
-        url: "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(pinSvg(fill, flag)),
+        url: "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(pinSvg(fill, flag, label)),
         scaledSize: new google.maps.Size(34, 44),
         anchor: new google.maps.Point(17, 43)
       };
     }
-    function leafletPinIcon(fill, flag = false) {
-      return L.divIcon({html: pinSvg(fill, flag), className: "wg-pin", iconSize: [34, 44], iconAnchor: [17, 43], popupAnchor: [0, -40]});
+    function leafletPinIcon(fill, flag = false, label = "") {
+      return L.divIcon({html: pinSvg(fill, flag, label), className: "wg-pin", iconSize: [34, 44], iconAnchor: [17, 43], popupAnchor: [0, -40]});
     }
 
     // ------------------------------------------------------------------
     // Third-party loaders
     // ------------------------------------------------------------------
     async function loadGoogleMapsApi() {
-      if (window.__worldGuesserGoogleLibraries?.Map && window.__worldGuesserGoogleLibraries?.StreetViewService) return;
-      if (window.__worldGuesserGoogleMapsPromise) return window.__worldGuesserGoogleMapsPromise;
+      if (window.__crossroadsGoogleLibraries?.Map && window.__crossroadsGoogleLibraries?.StreetViewService) return;
+      if (window.__crossroadsGoogleMapsPromise) return window.__crossroadsGoogleMapsPromise;
 
-      window.__worldGuesserGoogleMapsPromise = new Promise((resolve, reject) => {
+      window.__crossroadsGoogleMapsPromise = new Promise((resolve, reject) => {
         let settled = false;
         const timeout = setTimeout(() => fail(new Error(
           "Google Maps did not finish loading within 25 seconds. Check the network, API key restrictions, billing and that the Maps JavaScript API is enabled."
         )), 25000);
-        const cleanup = () => { clearTimeout(timeout); try { delete window.__worldGuesserGoogleMapsApiCallback; } catch (_) {} };
+        const cleanup = () => { clearTimeout(timeout); try { delete window.__crossroadsGoogleMapsApiCallback; } catch (_) {} };
         const fail = (error) => {
           if (settled) return; settled = true; cleanup();
-          window.__worldGuesserGoogleMapsPromise = null; // allow a retry
+          window.__crossroadsGoogleMapsPromise = null; // allow a retry
           reject(error instanceof Error ? error : new Error(String(error)));
         };
         const succeed = async () => {
@@ -618,7 +850,7 @@
               throw new Error("Google Maps loaded, but its Maps or Street View library did not expose the required classes.");
             }
             // Copy the classes explicitly: library objects are not guaranteed to be spreadable.
-            window.__worldGuesserGoogleLibraries = {
+            window.__crossroadsGoogleLibraries = {
               Map: mapsLibrary.Map,
               StreetViewService: streetViewLibrary.StreetViewService,
               StreetViewPanorama: streetViewLibrary.StreetViewPanorama
@@ -626,16 +858,16 @@
             settled = true; cleanup(); resolve();
           } catch (error) { fail(error); }
         };
-        window.__worldGuesserGoogleMapsApiCallback = succeed;
+        window.__crossroadsGoogleMapsApiCallback = succeed;
         window.gm_authFailure = () => fail(new Error("Google rejected this Maps API key. Check website restrictions, API restrictions, project and billing."));
         const script = document.createElement("script");
-        const params = new URLSearchParams({ key: GOOGLE_MAPS_API_KEY, v: "weekly", loading: "async", callback: "__worldGuesserGoogleMapsApiCallback" });
+        const params = new URLSearchParams({ key: GOOGLE_MAPS_API_KEY, v: "weekly", loading: "async", callback: "__crossroadsGoogleMapsApiCallback" });
         script.src = `https://maps.googleapis.com/maps/api/js?${params.toString()}`;
         script.async = true; script.defer = true;
         script.onerror = () => fail(new Error("The Google Maps script could not be downloaded. A network filter may be blocking maps.googleapis.com."));
         document.head.appendChild(script);
       });
-      return window.__worldGuesserGoogleMapsPromise;
+      return window.__crossroadsGoogleMapsPromise;
     }
 
     function addStylesheetOnce(id, href) {
@@ -728,13 +960,16 @@
       let land = null, d3ref = null;
       const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
       let lon = -40, last = performance.now();
+      // Drag state: lon/tilt are the globe rotation in degrees, vLon/vTilt the fling velocity in deg/ms.
+      let tilt = -22, vLon = 0, vTilt = 0, dragging = false, idleAt = 0, lastX = 0, lastY = 0, lastT = 0;
+      const clampN = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
       function draw() {
         ctx.clearRect(0, 0, W, H);
         const ocean = ctx.createRadialGradient(cx - R*.35, cy - R*.4, R*.1, cx, cy, R);
         ocean.addColorStop(0, "#74b0ff"); ocean.addColorStop(.45, "#3b7ad6"); ocean.addColorStop(1, "#1c3f94");
         if (d3ref) {
-          const projection = d3ref.geoOrthographic().scale(R).translate([cx, cy]).clipAngle(90).rotate([lon, -22]);
+          const projection = d3ref.geoOrthographic().scale(R).translate([cx, cy]).clipAngle(90).rotate([lon, tilt]);
           const path = d3ref.geoPath(projection, ctx);
           ctx.beginPath(); path({type: "Sphere"}); ctx.fillStyle = ocean; ctx.fill();
           if (land) {
@@ -753,9 +988,48 @@
       }
       function frame(now) {
         const dt = Math.min(64, now - last); last = now;
-        if (currentScreen === "home" && !document.hidden) { lon += dt * 0.008; draw(); }
+        if (currentScreen === "home" && !document.hidden) {
+          if (!dragging) {
+            // A flick keeps spinning and slows down; after a moment the gentle auto-spin resumes.
+            lon += vLon * dt; tilt = clampN(tilt + vTilt * dt, -75, 75);
+            const decay = Math.pow(0.992, dt); vLon *= decay; vTilt *= decay;
+            if (Math.abs(vLon) < 0.002) vLon = 0;
+            if (Math.abs(vTilt) < 0.002) vTilt = 0;
+            if (now - idleAt > 1200) { lon += dt * 0.008; tilt += (-22 - tilt) * Math.min(1, dt * 0.0008); }
+          }
+          draw();
+        }
         requestAnimationFrame(frame);
       }
+
+      // Drag to spin (mouse, touch and pen). Handlers are attached immediately so
+      // dragging works even while the land outlines are still downloading.
+      const wrap = $("globeWrap");
+      const degPerPx = () => 190 / Math.max(200, canvas.getBoundingClientRect().width);
+      canvas.addEventListener("pointerdown", e => {
+        dragging = true; lastX = e.clientX; lastY = e.clientY; lastT = performance.now(); vLon = vTilt = 0;
+        try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+        wrap.classList.add("dragging", "touched");
+        e.preventDefault();
+      });
+      canvas.addEventListener("pointermove", e => {
+        if (!dragging) return;
+        const now = performance.now(), dt = Math.max(1, now - lastT), k = degPerPx();
+        const dx = (e.clientX - lastX) * k, dy = (e.clientY - lastY) * k;
+        lon += dx; tilt = clampN(tilt - dy, -75, 75);
+        vLon = clampN(dx / dt, -0.6, 0.6); vTilt = clampN(-dy / dt, -0.4, 0.4);
+        lastX = e.clientX; lastY = e.clientY; lastT = now;
+        draw();
+      });
+      const endDrag = e => {
+        if (!dragging) return;
+        dragging = false; wrap.classList.remove("dragging"); idleAt = performance.now();
+        if (idleAt - lastT > 80) { vLon = 0; vTilt = 0; }   // paused before letting go: no fling
+        try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+      };
+      canvas.addEventListener("pointerup", endDrag);
+      canvas.addEventListener("pointercancel", endDrag);
+
       draw();
       try {
         await Promise.all([
@@ -775,10 +1049,16 @@
     // ------------------------------------------------------------------
     // Guess map
     // ------------------------------------------------------------------
+    let mapResizeRaf = 0;
     function refreshMapSize() {
       if (!map) return;
-      if (USE_GOOGLE_MAPS && window.google?.maps) window.google.maps.event.trigger(map, "resize");
-      else if (map.invalidateSize) map.invalidateSize({pan:false});
+      // Coalesce bursts of calls into one resize per frame so it can never loop.
+      cancelAnimationFrame(mapResizeRaf);
+      mapResizeRaf = requestAnimationFrame(() => {
+        if (!map) return;
+        if (USE_GOOGLE_MAPS && window.google?.maps) window.google.maps.event.trigger(map, "resize");
+        else if (map.invalidateSize) map.invalidateSize({pan:false});
+      });
     }
     function setGuessMapView(lat, lng, zoom) {
       if (!map) return;
@@ -795,30 +1075,20 @@
       if (USE_GOOGLE_MAPS) marker = new google.maps.Marker({position:{lat,lng}, map, title:"Your guess", icon: googlePinIcon("#e8344e")});
       else marker = L.marker([lat,lng], {icon: leafletPinIcon("#e8344e")}).addTo(map);
     }
-    async function handleMapGuess(lat, lng) {
+    function handleMapGuess(lat, lng) {
       if (!canPlaceGuess()) return;
       const nextGuess = {lat:Number(lat), lng:Number(lng)};
       if (!Number.isFinite(nextGuess.lat) || !Number.isFinite(nextGuess.lng)) return;
       currentGuess = nextGuess;
       setGuessMarker(currentGuess.lat, currentGuess.lng);
-      $("controlHint").textContent = roomData?.mode === "duos" ? "Shared team pin updated. Either teammate can lock it in." : "";
+      $("controlHint").textContent = "";
       refreshGuessBtn();
-      if (roomData?.mode === "duos" && roundRef) {
-        const pinToWrite = {...nextGuess};
-        duoTeamGuessWriting = true;
-        duoTeamGuessWritePromise = duoTeamGuessWritePromise.catch(() => {}).then(() => setDoc(doc(roundRef,"teamGuess","shared"), {
-          lat:pinToWrite.lat, lng:pinToWrite.lng, updatedBy:uid, updatedAt:Date.now()
-        }));
-        try { await duoTeamGuessWritePromise; }
-        catch (error) { console.error("Could not synchronize the duo pin:", error); notify("Could not sync the shared duo pin: " + error.message, true); }
-        finally { duoTeamGuessWriting = false; }
-      }
     }
     function ensureMap() {
       if (mapReady) return;
       if (USE_GOOGLE_MAPS) {
         if (!googleMapsReady || !window.google?.maps) throw new Error("Google Maps has not loaded. Check GOOGLE_MAPS_API_KEY, the Maps JavaScript API, billing and allowed website domains.");
-        const MapsLibrary = window.__worldGuesserGoogleLibraries;
+        const MapsLibrary = window.__crossroadsGoogleLibraries;
         map = new MapsLibrary.Map($("guessMap"), {
           center:{lat:20,lng:0}, zoom:2, minZoom:1, mapTypeId:"roadmap",
           streetViewControl:false, mapTypeControl:false, fullscreenControl:false, zoomControl:true,
@@ -881,7 +1151,7 @@
           const guessMarker = new google.maps.Marker({position, map, title:g.name || "Guess", icon: googlePinIcon("#e8344e")});
           const line = new google.maps.Polyline({
             path:[position, targetPosition], map, strokeOpacity:0,
-            icons:[{icon:{path:"M 0,-1 0,1", strokeOpacity:1, strokeColor:"#ffffff", scale:3}, offset:"0", repeat:"14px"}]
+            icons:[{icon:{path:"M 0,-1 0,1", strokeOpacity:1, strokeColor:"#3f2a9e", scale:3}, offset:"0", repeat:"14px"}]
           });
           resultLayers.push(guessMarker, line);
         });
@@ -890,7 +1160,7 @@
         guessList.forEach(g => {
           if (g.lat == null || g.lng == null) return;
           const guessMarker = L.marker([g.lat, g.lng], {icon: leafletPinIcon("#e8344e")}).addTo(map).bindPopup(escapeHtml(g.name || "Guess"));
-          const line = L.polyline([[g.lat, g.lng], [target.lat, target.lng]], {color:"#ffffff", weight:3, dashArray:"6 8", opacity:.95}).addTo(map);
+          const line = L.polyline([[g.lat, g.lng], [target.lat, target.lng]], {color:"#3f2a9e", weight:3, dashArray:"6 8", opacity:.95}).addTo(map);
           resultLayers.push(guessMarker, line);
         });
       }
@@ -922,30 +1192,22 @@
       if (roomData) return Date.now() < (roomData.deadline || 0);
       return !soloResultVisible && Date.now() < soloDeadline;
     }
-    function canPlaceGuess() {
-      if (!canSubmitGuess()) return false;
-      if (roomData?.mode === "duos" && guesses.length > 0) return false;
-      return true;
-    }
+    function canPlaceGuess() { return canSubmitGuess(); }
     function refreshGuessBtn() {
       const btn = $("guessBtn"), label = $("guessLabel"), clear = $("clearGuessBtn");
       if (!btn) return;
-      const isDuo = roomData?.mode === "duos";
       const submitted = roomData ? guesses.some(g => g.uid === uid) : false;
       const roundOver = roomData ? roomData.status !== "playing" : soloResultVisible;
       let text, disabled, ready = false;
       if (roundOver) { text = "Round over"; disabled = true; }
-      else if (submitted) { text = isDuo ? "Team guess locked" : "Guess locked"; disabled = true; }
+      else if (submitted) { text = "Guess locked"; disabled = true; }
       else if (timeUpSequence) { text = "Time's up"; disabled = true; }
       else if (!currentGuess) { text = "Place your pin on the map"; disabled = true; }
-      else {
-        ready = true; disabled = !canSubmitGuess();
-        text = isDuo ? (guesses.length > 0 ? "Confirm team guess" : "Lock team guess") : "Guess";
-      }
+      else { ready = true; disabled = !canSubmitGuess(); text = "Guess"; }
       label.textContent = text;
       btn.disabled = disabled;
       btn.classList.toggle("ready", ready && !disabled);
-      clear.disabled = roundOver || submitted || timeUpSequence || (isDuo && guesses.length > 0) || !currentGuess;
+      clear.disabled = roundOver || submitted || timeUpSequence || !currentGuess;
     }
 
     // ------------------------------------------------------------------
@@ -1031,7 +1293,7 @@
     }
     async function randomGoogleStreetViewImage() {
       if (!googleMapsReady || !window.google?.maps) throw new Error("Google Maps is not ready. Check your API key and that the Maps JavaScript API is enabled.");
-      if (!streetViewService) streetViewService = new window.__worldGuesserGoogleLibraries.StreetViewService();
+      if (!streetViewService) streetViewService = new window.__crossroadsGoogleLibraries.StreetViewService();
       const shuffledAnchors = [...CITY_ANCHORS].sort(() => Math.random() - 0.5);
       let lastProblem = "No usable panorama was returned.";
       const maxAttempts = 8;
@@ -1085,7 +1347,7 @@
       if (USE_GOOGLE_MAPS) {
         if (!googleMapsReady || !window.google?.maps) throw new Error("Google Maps has not loaded. Check the API key and billing setup.");
         if (!googlePanorama) {
-          googlePanorama = new window.__worldGuesserGoogleLibraries.StreetViewPanorama($("mly"), {
+          googlePanorama = new window.__crossroadsGoogleLibraries.StreetViewPanorama($("mly"), {
             visible:true, panControl:false, zoomControl:false, linksControl:true,
             addressControl:false, fullscreenControl:false, motionTracking:false, motionTrackingControl:false,
             enableCloseButton:false, clickToGoEnabled:true, scrollwheel:true, showRoadLabels:false
@@ -1142,10 +1404,12 @@
       refreshGuessBtn();
     }
     function updateTimer(seconds) {
-      $("timerText").textContent = formatTime(seconds);
-      const urgent = seconds <= 10;
+      const text = formatTime(seconds), urgent = seconds <= 10;
+      $("timerText").textContent = text;
+      $("duelTimerText").textContent = text;
       $("timerDot").style.background = urgent ? "#fff" : "var(--green)";
       $("timerPill").classList.toggle("urgent", urgent);
+      $("duelTimer").classList.toggle("urgent", urgent);
     }
     function showTimeUp(message = "TIME'S UP") {
       const overlay = $("timeUpOverlay");
@@ -1163,10 +1427,13 @@
         if (roomData && (roomData.status === "playing" || roomData.status === "resolving")) {
           const remaining = Math.max(0, (roomData.deadline || Date.now()) - Date.now()) / 1000;
           updateTimer(remaining);
+          // Auto-submit the pin that is already on the map just before the clock hits zero,
+          // so the write lands before the host scores the round.
+          if (remaining <= 0.6 && roomData.status === "playing") void autoSubmitPendingGuess();
           if (remaining <= 0 && !timeUpSequence) {
             timeUpSequence = true;
             showTimeUp("TIME'S UP");
-            if (roomRole === "host" && roomData.status === "playing") void finalizeMultiplayerRound(1750);
+            if (roomRole === "host" && roomData.status === "playing") void finalizeMultiplayerRound(2300);
           }
         } else if (!roomData && currentScreen === "game" && !soloResultVisible) {
           const remaining = Math.max(0, soloDeadline - Date.now()) / 1000;
@@ -1189,10 +1456,13 @@
       if (!imageryReady()) { setHomeStatus("The street-imagery provider is not ready yet. Wait a moment and try again.", true); return; }
       setHomeStatus("");
       getPlayerName();
-      soloRounds = Number($("roundCount").value || 5);
-      soloDuration = Number($("roundSeconds").value || 90);
+      normalizeSettings();
+      soloRounds = getRounds();
+      soloDuration = getSeconds();
       soloScore = 0; soloRound = 0; roomRef = null; roomData = null; roomCode = null;
+      roundHistory = []; soloGameId += 1; destroyBreakMap();
       timeUpSequence = false;
+      clearInterval(advanceTimer); applyDuelMode(false);
       $("roundResult").classList.remove("visible");
       $("mapWrap").classList.remove("locked", "peek");
       $("mapPinBtn").classList.remove("active");
@@ -1235,14 +1505,22 @@
     async function finishSoloRound(timedOut = false) {
       if (soloResultVisible || !currentTarget) return;
       soloResultVisible = true; timeUpSequence = true; clearInterval(timerHandle); hideTimeUp();
-      const guess = soloGuess;
+      // When the clock runs out, the pin that is already on the map is submitted automatically.
+      const auto = Boolean(timedOut && !soloGuess && currentGuess);
+      const guess = soloGuess || (auto ? {...currentGuess} : null);
+      soloGuess = guess;
       const km = guess ? distanceKm(currentTarget.lat, currentTarget.lng, guess.lat, guess.lng) : null;
       const points = km == null ? 0 : scoreForDistance(km);
       soloScore += points;
+      roundHistory.push({
+        round: soloRound, target: {lat: currentTarget.lat, lng: currentTarget.lng}, timedOut, auto,
+        entries: [{uid: "me", name: getPlayerName(), mine: true, lat: guess ? guess.lat : null, lng: guess ? guess.lng : null, km, points}]
+      });
       drawReveal(currentTarget, guess ? [{...guess, name:getPlayerName()}] : []);
       $("resultEyebrow").textContent = `ROUND ${soloRound} RESULTS`;
-      $("resultHeadline").textContent = timedOut && !guess ? "Time's up — no guess submitted" : (km != null && km <= 0.025 ? "Perfect location!" : "Location revealed");
-      $("resultSubline").textContent = guess ? `${km.toFixed(1)} km from the actual location` : "No pin was submitted this round.";
+      $("resultHeadline").textContent = timedOut && !guess ? "Time's up — no guess submitted"
+        : (auto ? "Time's up — your pin was submitted automatically" : (km != null && km <= 0.025 ? "Perfect location!" : "Location revealed"));
+      $("resultSubline").textContent = guess ? `${formatDistance(km)} from the actual location` : "No pin was submitted this round.";
       $("resultScore").textContent = `${points.toLocaleString()} pts`;
       $("resultLeaderboard").innerHTML = `<div class="muted small" style="margin-top:8px">Actual coordinates: ${currentTarget.lat.toFixed(5)}, ${currentTarget.lng.toFixed(5)}</div>`;
       $("nextRoundBtn").textContent = soloRound >= soloRounds ? "See final score" : "Next round";
@@ -1261,11 +1539,8 @@
     }
     function finishSoloGame() {
       clearInterval(timerHandle);
-      document.body.classList.remove("game-active");
-      $("finishTitle").textContent = `${getPlayerName()}, well played!`;
-      $("finishTotal").textContent = soloScore.toLocaleString();
-      $("finishLeaderboard").innerHTML = `<div class="muted small" style="margin-top:6px">${soloRounds} rounds · ${Math.round(soloScore / soloRounds).toLocaleString()} average points per round</div>`;
       setScreen("finish");
+      renderFinish();
     }
 
     // ------------------------------------------------------------------
@@ -1277,26 +1552,40 @@
       for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
       return code;
     }
+    let advanceRound = 0, countdownRequested = 0, breakDataKey = "";
+    const DUEL_ROUND_GAP_MS = 9000;      // pause on the result screen before the next duel round
+    const DUEL_GUESS_COUNTDOWN_MS = 15000; // time left for the other player once one player has guessed
+
     function stopRoomListeners() {
-      [unsubRoom, unsubPlayers, unsubGuesses, unsubResults, unsubTeamGuess].forEach(fn => { if (typeof fn === "function") fn(); });
-      unsubRoom = unsubPlayers = unsubGuesses = unsubResults = unsubTeamGuess = null;
+      [unsubRoom, unsubPlayers, unsubGuesses, unsubResults].forEach(fn => { if (typeof fn === "function") fn(); });
+      unsubRoom = unsubPlayers = unsubGuesses = unsubResults = null;
+    }
+    function applyDuelMode(on) {
+      $("gameStage").classList.toggle("duel-mode", Boolean(on));
+      $("duelHud").hidden = !on;
+      if (!on) $("duelMult").textContent = "";
     }
     async function createRoom(mode = "multiplayer") {
       if (!firebaseReady) { setHomeStatus("Multiplayer needs Firebase configured in Streamlit secrets.", true); return; }
       if (!imageryReady()) { setHomeStatus("Configure a working street-imagery provider in Streamlit secrets first.", true); return; }
       setHomeStatus(mode === "duos" ? "Creating duo room…" : "Creating multiplayer room…");
+      normalizeSettings();
       const name = getPlayerName();
-      const rounds = Number($("roundCount").value || 5);
-      const seconds = Number($("roundSeconds").value || 90);
-      const maxPlayers = mode === "duos" ? 2 : 20;
+      const isDuo = mode === "duos";
+      const rounds = isDuo ? getDuoMaxRounds() : getRounds();
+      const seconds = getSeconds();
+      const maxPlayers = isDuo ? 2 : 20;
       try {
         let code, ref, existsAlready = true;
         for (let attempt = 0; attempt < 8 && existsAlready; attempt++) {
           code = randomRoomCode(); ref = doc(db, "rooms", code); existsAlready = (await getDoc(ref)).exists();
         }
         if (existsAlready) throw new Error("Could not find an unused room code. Try again.");
-        await setDoc(ref, {hostUid:uid, hostName:name, status:"lobby", mode, maxPlayers, currentRound:0, totalRounds:rounds, durationSeconds:seconds, createdAt:Date.now()});
-        await setDoc(doc(ref, "players", uid), {uid, name, score:0, joinedAt:Date.now()});
+        const roomDoc = {hostUid:uid, hostName:name, status:"lobby", mode, maxPlayers, currentRound:0, totalRounds:rounds, durationSeconds:seconds, createdAt:Date.now()};
+        const me = {uid, name, score:0, joinedAt:Date.now()};
+        if (isDuo) { roomDoc.startHealth = getStartHealth(); roomDoc.multipliers = getMultipliers(); me.hp = roomDoc.startHealth; }
+        await setDoc(ref, roomDoc);
+        await setDoc(doc(ref, "players", uid), me);
         setHomeStatus("");
         enterRoom(code, "host");
       } catch (error) {
@@ -1317,7 +1606,11 @@
         const playerRef = doc(ref, "players", uid);
         const existingPlayer = await getDoc(playerRef);
         if (existingPlayer.exists()) await updateDoc(playerRef, {name:getPlayerName()});
-        else await setDoc(playerRef, {uid, name:getPlayerName(), score:0, joinedAt:Date.now()});
+        else {
+          const me = {uid, name:getPlayerName(), score:0, joinedAt:Date.now()};
+          if (data.mode === "duos") me.hp = Number(data.startHealth || 10000);
+          await setDoc(playerRef, me);
+        }
         const playersSnap = await getDocs(collection(ref, "players"));
         const maxPlayers = Number(data.maxPlayers || (data.mode === "duos" ? 2 : 20));
         if (playersSnap.size > maxPlayers) {
@@ -1332,8 +1625,13 @@
     }
     function enterRoom(code, role) {
       stopRoomListeners();
+      clearInterval(advanceTimer);
       roomCode = code; roomRef = doc(db, "rooms", code); roomRole = role;
-      roomData = null; players = []; guesses = []; roundResults = []; teamGuessData = null; activeRoundNo = 0; loadedPanoRound = 0; processingRound = false; timeUpSequence = false;
+      roomData = null; players = []; guesses = []; roundResults = []; roundHistory = []; activeRoundNo = 0; loadedPanoRound = 0;
+      processingRound = false; timeUpSequence = false; advanceRound = 0; countdownRequested = 0; autoSubmittedRound = 0; lastDmgRound = 0;
+      destroyBreakMap();
+      $("roomModeLabel").textContent = "ROOM";
+      $("roomLobbyDescription").textContent = "Loading room…";
       $("roomCodeDisplay").textContent = code;
       $("hostBadge").style.display = role === "host" ? "inline-flex" : "none";
       $("startRoomBtn").style.display = role === "host" ? "inline-block" : "none";
@@ -1344,8 +1642,9 @@
         roomData.mode = roomData.mode || "multiplayer";
         roomData.maxPlayers = Number(roomData.maxPlayers || (roomData.mode === "duos" ? 2 : 20));
         if (roomData.hostUid === uid) roomRole = "host";
+        applyDuelMode(roomData.mode === "duos");
         if (roomData.status === "lobby") setScreen("lobby");
-        else if (roomData.status === "finished") { renderFinishLeaderboard(); setScreen("finish"); }
+        else if (roomData.status === "finished") { if (currentScreen !== "finish") setScreen("finish"); renderFinish(); }
         else if (currentScreen !== "game") setScreen("game");
         if (roomData.currentRound && roomData.currentRound !== activeRoundNo) attachRoundListeners(roomData.currentRound);
         renderRoom();
@@ -1371,7 +1670,7 @@
       unsubPlayers = onSnapshot(collection(roomRef, "players"), snap => {
         players = snap.docs.map(d => ({id:d.id, ...d.data()}));
         renderRoom();
-        if (roomData && roomData.status === "finished") renderFinishLeaderboard();
+        if (roomData && roomData.status === "finished") renderFinish();
         maybeFinalizeWhenEveryoneGuessed();
       }, error => {
         console.error("Player roster listener failed:", error);
@@ -1380,12 +1679,11 @@
       });
     }
     function attachRoundListeners(roundNo) {
-      activeRoundNo = roundNo; processingRound = false; guesses = []; roundResults = []; teamGuessData = null; timeUpSequence = false;
+      activeRoundNo = roundNo; processingRound = false; guesses = []; roundResults = []; timeUpSequence = false;
       hideTimeUp();
       resetMapForRound();
       if (unsubGuesses) unsubGuesses();
       if (unsubResults) unsubResults();
-      if (unsubTeamGuess) unsubTeamGuess();
       roundRef = doc(db, "rooms", roomCode, "rounds", String(roundNo));
       unsubGuesses = onSnapshot(collection(roundRef, "guesses"), snap => {
         guesses = snap.docs.map(d => ({uid:d.id, ...d.data()}));
@@ -1395,25 +1693,11 @@
         roundResults = snap.docs.map(d => ({uid:d.id, ...d.data()}));
         if (roundResults.length) renderMultiplayerRoundResult();
       }, error => { console.error("Results listener failed:", error); notify("Could not read round results: " + error.message, true); });
-      if (roomData?.mode === "duos") {
-        unsubTeamGuess = onSnapshot(doc(roundRef, "teamGuess", "shared"), snap => {
-          teamGuessData = snap.exists() ? snap.data() : null;
-          if (teamGuessData && Number.isFinite(Number(teamGuessData.lat)) && Number.isFinite(Number(teamGuessData.lng))) {
-            currentGuess = {lat:Number(teamGuessData.lat), lng:Number(teamGuessData.lng)};
-            if (!roundResults.length) setGuessMarker(currentGuess.lat, currentGuess.lng);
-            $("controlHint").textContent = `Shared team pin updated by ${teamGuessData.updatedBy === uid ? "you" : "your teammate"}.`;
-          } else if (!duoTeamGuessWriting && !guesses.some(g => g.uid === uid)) {
-            removeGuessMarker();
-            currentGuess = null;
-          }
-          refreshGuessBtn();
-        }, error => { console.error("Duo team pin listener failed:", error); notify("Could not sync the duo pin: " + error.message, true); });
-      }
     }
     function renderLiveLeaderboard() {
       const board = $("liveLeaderboard"), body = $("liveLeaderboardBody");
       if (!body) return;
-      board.style.display = roomData ? "" : "none";
+      board.style.display = roomData && roomData.mode !== "duos" ? "" : "none";
       if (!roomData) return;
       const rows = [...players].sort((a, b) => (Number(b.score || 0) - Number(a.score || 0)) || ((a.joinedAt || 0) - (b.joinedAt || 0)));
       $("leaderboardCount").textContent = `${rows.length} ${rows.length === 1 ? "PLAYER" : "PLAYERS"}`;
@@ -1421,44 +1705,99 @@
         ? rows.map((p, i) => `<div class="live-rank ${p.uid === uid ? "me" : ""}"><span class="rank-no">${i + 1}</span><span class="rank-name">${escapeHtml(p.name || "Player")}${p.uid === uid ? " · YOU" : ""}</span><span class="rank-score">${Number(p.score || 0).toLocaleString()}</span></div>`).join("")
         : `<div class="live-rank"><span class="rank-no">—</span><span class="rank-name">Waiting for players</span><span class="rank-score">0</span></div>`;
     }
+
+    // ---- Duos: 1v1 health bars ----
+    function renderDuelHud() {
+      const on = Boolean(roomData && roomData.mode === "duos");
+      $("duelHud").hidden = !on;
+      if (!on) return;
+      const startHp = Math.max(1, Number(roomData.startHealth || 10000));
+      const me = players.find(p => p.uid === uid) || null;
+      const them = players.find(p => p.uid !== uid) || null;
+      const fill = (fillId, hpId, p) => {
+        const hp = Math.max(0, Math.round(Number(p && p.hp != null ? p.hp : startHp)));
+        const pct = Math.max(0, Math.min(100, hp / startHp * 100));
+        $(fillId).style.width = pct + "%";
+        $(fillId).classList.toggle("low", pct <= 25);
+        $(hpId).textContent = hp.toLocaleString();
+      };
+      fill("duelMeFill", "duelMeHp", me);
+      fill("duelThemFill", "duelThemHp", them);
+      const myName = (me && me.name) || getPlayerName(), theirName = them ? (them.name || "Opponent") : "Waiting…";
+      $("duelMeName").textContent = myName;
+      $("duelThemName").textContent = theirName;
+      $("duelMeAvatar").textContent = Array.from(myName)[0] || "?";
+      $("duelThemAvatar").textContent = them ? (Array.from(theirName)[0] || "?") : "?";
+      const playing = roomData.status === "playing";
+      $("duelMeFlag").classList.toggle("show", playing && guesses.some(g => g.uid === uid));
+      $("duelThemFlag").classList.toggle("show", playing && Boolean(them) && guesses.some(g => g.uid === them.uid));
+      const round = Math.max(1, Number(roomData.currentRound || 1));
+      $("duelMult").textContent = roomData.multipliers ? `×${(1 + 0.5 * (round - 1)).toFixed(1)} damage` : "";
+    }
+    function popDamage(side, amount) {
+      const el = $(side === "me" ? "duelMeDmg" : "duelThemDmg");
+      if (!el || !amount) return;
+      el.textContent = "−" + Number(amount).toLocaleString();
+      el.classList.remove("show"); void el.offsetWidth; el.classList.add("show");
+    }
+
     function renderRoom() {
       if (!roomData) return;
       const sorted = [...players].sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0));
       const maxPlayers = Number(roomData.maxPlayers || (roomData.mode === "duos" ? 2 : 20));
       const isDuo = roomData.mode === "duos";
       $("playerCount").textContent = `${players.length} / ${maxPlayers}`;
-      $("roomModeLabel").textContent = isDuo ? "DUOS · CO-OP ROOM" : "MULTIPLAYER ROOM";
+      $("roomModeLabel").textContent = isDuo ? "DUOS · 1V1 DUEL" : "MULTIPLAYER ROOM";
       $("roomLobbyDescription").textContent = isDuo
-        ? "Invite one teammate. Both players share the same map pin and team score."
+        ? `Invite one opponent. You each start with ${Number(roomData.startHealth || 10000).toLocaleString()} health and the lower scorer loses health every round${roomData.multipliers ? " (damage grows ×0.5 each round)" : ""}. Up to ${roomData.totalRounds} rounds.`
         : "Share this code with friends. Everyone gets the same location and competes for the top score.";
-      $("lobbyPlayers").innerHTML = sorted.map(p => `<div class="player-chip"><span>${escapeHtml(p.name || "Player")}${p.uid === roomData.hostUid ? " <span class='muted small'>(host)</span>" : ""}</span><span class="score">${Number(p.score || 0).toLocaleString()}</span></div>`).join("") || "<div class='muted small'>Waiting for players…</div>";
+      $("lobbyPlayers").innerHTML = sorted.map(p => `<div class="player-chip"><span>${escapeHtml(p.name || "Player")}${p.uid === roomData.hostUid ? " <span class='muted small'>(host)</span>" : ""}</span><span class="score">${isDuo ? Number(p.hp != null ? p.hp : (roomData.startHealth || 10000)).toLocaleString() + " HP" : Number(p.score || 0).toLocaleString()}</span></div>`).join("") || "<div class='muted small'>Waiting for players…</div>";
       if (roomData.status === "lobby") {
         const enoughPlayers = isDuo ? players.length === 2 : players.length >= 2;
-        $("lobbyStatus").textContent = roomRole !== "host" ? "Waiting for the host to start…" : (enoughPlayers ? "Everyone is here. Ready when you are." : (isDuo ? "Waiting for your teammate to join…" : "Invite at least one friend to start."));
+        $("lobbyStatus").textContent = roomRole !== "host" ? "Waiting for the host to start…" : (enoughPlayers ? "Everyone is here. Ready when you are." : (isDuo ? "Waiting for your opponent to join…" : "Invite at least one friend to start."));
         $("startRoomBtn").disabled = startingRoom || !enoughPlayers || roomRole !== "host";
-        $("startRoomBtn").textContent = startingRoom ? "Loading location…" : (isDuo ? "Start duo game" : "Start game");
+        $("startRoomBtn").textContent = startingRoom ? "Loading location…" : (isDuo ? "Start duel" : "Start game");
       }
       if (roomData.currentRound) {
-        $("roundPill").textContent = `${roomData.currentRound} / ${roomData.totalRounds}`;
+        $("roundPill").textContent = isDuo ? `${roomData.currentRound}` : `${roomData.currentRound} / ${roomData.totalRounds}`;
         const myPlayer = players.find(p => p.uid === uid);
         $("scorePill").textContent = Number(myPlayer?.score || 0).toLocaleString();
         $("modePill").textContent = isDuo ? "Duos" : `Room ${roomCode}`;
         const submitted = guesses.some(g => g.uid === uid);
+        const rival = isDuo ? players.find(p => p.uid !== uid) : null;
+        const rivalLocked = Boolean(rival && guesses.some(g => g.uid === rival.uid));
         if (roomData.status === "playing") {
-          setGameStatus(submitted ? "Guess locked · waiting" : (isDuo ? "Place the shared team pin" : "Find your location"));
+          setGameStatus(submitted
+            ? (isDuo ? "Locked in · waiting for opponent" : "Guess locked · waiting")
+            : (rivalLocked ? "Opponent locked in · hurry!" : "Find your location"));
           $("controlHint").textContent = submitted
-            ? (isDuo ? "Your guess is locked. Waiting for your teammate." : "Your guess is locked. Waiting for the others.")
-            : (isDuo && guesses.length > 0
-              ? "Your teammate locked the shared pin. Confirm it to submit the team guess."
-              : (isDuo ? `${guesses.length} of 2 teammates locked the shared pin.` : `${guesses.length} of ${players.length} players have guessed.`));
+            ? (isDuo ? "Your guess is locked. Waiting for your opponent." : "Your guess is locked. Waiting for the others.")
+            : (isDuo
+              ? (rivalLocked ? `Your opponent guessed, so only ${Math.round(DUEL_GUESS_COUNTDOWN_MS / 1000)} seconds were left on your clock.` : "")
+              : `${guesses.length} of ${players.length} players have guessed.`);
         }
       }
       renderLiveLeaderboard();
+      renderDuelHud();
       refreshGuessBtn();
     }
     function maybeFinalizeWhenEveryoneGuessed() {
       if (roomRole !== "host" || !roomData || roomData.status !== "playing" || players.length === 0) return;
-      if (guesses.length >= players.length) void finalizeMultiplayerRound(1650);
+      if (guesses.length >= players.length) { void finalizeMultiplayerRound(1650); return; }
+      void maybeStartGuessCountdown();
+    }
+    // Duos: once one player has locked in, the other only has a short countdown left (like real duels).
+    // Only the host writes the shortened deadline, so every client keeps one shared clock.
+    async function maybeStartGuessCountdown() {
+      if (roomRole !== "host" || !roomData || roomData.mode !== "duos" || roomData.status !== "playing") return;
+      if (guesses.length < 1 || guesses.length >= players.length) return;
+      const round = Number(roomData.currentRound || 0);
+      if (!round || countdownRequested === round || roomData.countdownRound === round) return;
+      const newDeadline = Date.now() + DUEL_GUESS_COUNTDOWN_MS;
+      if ((roomData.deadline || 0) - newDeadline < 1500) { countdownRequested = round; return; }   // clock is already shorter
+      countdownRequested = round;
+      try { await updateDoc(roomRef, {deadline: newDeadline, countdownRound: round}); }
+      catch (error) { console.error("Could not start the guess countdown:", error); }
     }
     async function startMultiplayerRound(roundNo) {
       if (roomRole !== "host" || !roomRef || !roomData || startingRoom) return;
@@ -1500,34 +1839,51 @@
         if (roomData.status === "playing") await updateDoc(roomRef, {status:"resolving"});
         if (!timeUpSequence) { timeUpSequence = true; showTimeUp("ROUND COMPLETE"); }
         if (revealDelay > 0) await pause(revealDelay);
+        const isDuo = roomData.mode === "duos";
         const answerSnap = await getDoc(doc(roundRef, "answer", "secret"));
         if (!answerSnap.exists()) throw new Error("The round's answer record is missing.");
         const answer = answerSnap.data();
         const guessSnap = await getDocs(collection(roundRef, "guesses"));
         const guessByUid = new Map(guessSnap.docs.map(d => [d.id, d.data()]));
-        let sharedDuoGuess = null;
-        if (roomData.mode === "duos") {
-          const sharedSnap = await getDoc(doc(roundRef, "teamGuess", "shared"));
-          if (sharedSnap.exists()) sharedDuoGuess = sharedSnap.data();
-        }
         const playerSnap = await getDocs(collection(roomRef, "players"));
-        const batch = writeBatch(db);
-        for (const playerDoc of playerSnap.docs) {
+
+        // 1) score every player
+        const rows = playerSnap.docs.map(playerDoc => {
           const player = playerDoc.data();
-          const guess = roomData.mode === "duos" ? sharedDuoGuess : guessByUid.get(playerDoc.id);
-          const validGuess = guess && Number.isFinite(Number(guess.lat)) && Number.isFinite(Number(guess.lng)) ? guess : null;
-          const km = validGuess ? distanceKm(answer.lat, answer.lng, Number(validGuess.lat), Number(validGuess.lng)) : null;
-          const roundScore = km == null ? 0 : scoreForDistance(km);
-          const totalScore = Number(player.score || 0) + roundScore;
-          batch.set(doc(roundRef, "results", playerDoc.id), {
-            uid:playerDoc.id, name:player.name || "Player",
-            guessLat:validGuess ? Number(validGuess.lat) : null,
-            guessLng:validGuess ? Number(validGuess.lng) : null,
-            submitted:Boolean(validGuess), distanceKm:km, roundScore, totalScore,
+          const guess = guessByUid.get(playerDoc.id);
+          const valid = guess && Number.isFinite(Number(guess.lat)) && Number.isFinite(Number(guess.lng)) ? guess : null;
+          const km = valid ? distanceKm(answer.lat, answer.lng, Number(valid.lat), Number(valid.lng)) : null;
+          return {id: playerDoc.id, player, valid, km, roundScore: km == null ? 0 : scoreForDistance(km), auto: Boolean(valid && valid.auto)};
+        });
+
+        // 2) duel damage: the lower scorer loses (score gap × multiplier) health
+        const startHp = Number(roomData.startHealth || 10000);
+        const multiplier = isDuo && roomData.multipliers ? 1 + 0.5 * (Number(roomData.currentRound || 1) - 1) : 1;
+        if (isDuo) {
+          rows.forEach(r => { r.hpBefore = Math.max(0, Number(r.player.hp != null ? r.player.hp : startHp)); r.damage = 0; });
+          if (rows.length === 2 && rows[0].roundScore !== rows[1].roundScore) {
+            const loser = rows[0].roundScore < rows[1].roundScore ? rows[0] : rows[1];
+            loser.damage = Math.round(Math.abs(rows[0].roundScore - rows[1].roundScore) * multiplier);
+          }
+          rows.forEach(r => { r.hpAfter = Math.max(0, r.hpBefore - r.damage); });
+        }
+
+        // 3) write everything in one atomic batch
+        const batch = writeBatch(db);
+        for (const r of rows) {
+          const totalScore = Number(r.player.score || 0) + r.roundScore;
+          const result = {
+            uid:r.id, name:r.player.name || "Player",
+            guessLat:r.valid ? Number(r.valid.lat) : null,
+            guessLng:r.valid ? Number(r.valid.lng) : null,
+            submitted:Boolean(r.valid), auto:r.auto, distanceKm:r.km, roundScore:r.roundScore, totalScore,
             targetLat:answer.lat, targetLng:answer.lng,
             mode:roomData.mode || "multiplayer"
-          });
-          batch.update(doc(roomRef, "players", playerDoc.id), {score:totalScore});
+          };
+          const playerUpdate = {score:totalScore};
+          if (isDuo) { Object.assign(result, {damage:r.damage, hpBefore:r.hpBefore, hpAfter:r.hpAfter, multiplier}); playerUpdate.hp = r.hpAfter; }
+          batch.set(doc(roundRef, "results", r.id), result);
+          batch.update(doc(roomRef, "players", r.id), playerUpdate);
         }
         batch.update(roundRef, {status:"results", targetLat:answer.lat, targetLng:answer.lng, finishedAt:Date.now()});
         batch.update(roomRef, {status:"results", resultsReadyAt:Date.now()});
@@ -1543,13 +1899,24 @@
       if (!canSubmitGuess() || !currentGuess || !roundRef) return;
       try {
         $("guessBtn").disabled = true;
-        if (roomData?.mode === "duos") await duoTeamGuessWritePromise;
-        if (!canSubmitGuess()) return;
         const guess = {...currentGuess};
-        await setDoc(doc(roundRef, "guesses", uid), {lat:guess.lat, lng:guess.lng, guessedAt:Date.now()});
-        setGameStatus(roomData?.mode === "duos" ? "Team guess locked · waiting" : "Guess submitted · waiting");
+        autoSubmittedRound = activeRoundNo;
+        await setDoc(doc(roundRef, "guesses", uid), {lat:guess.lat, lng:guess.lng, guessedAt:Date.now(), auto:false});
+        setGameStatus(roomData?.mode === "duos" ? "Locked in · waiting for opponent" : "Guess submitted · waiting");
       } catch (error) {
         console.error(error); refreshGuessBtn(); notify("Could not submit guess: " + error.message, true);
+      }
+    }
+    // Runs from the ticker just before the clock reaches zero: the pin already on the map is submitted for you.
+    async function autoSubmitPendingGuess() {
+      if (!roomData || !roundRef || !currentGuess || autoSubmittedRound === activeRoundNo) return;
+      if (guesses.some(g => g.uid === uid)) return;
+      autoSubmittedRound = activeRoundNo;
+      try {
+        await setDoc(doc(roundRef, "guesses", uid), {lat:currentGuess.lat, lng:currentGuess.lng, guessedAt:Date.now(), auto:true});
+      } catch (error) {
+        console.error("Auto-submit failed:", error);
+        notify("Could not auto-submit your pin: " + (error.message || error), true);
       }
     }
     function renderMultiplayerRoundResult() {
@@ -1557,44 +1924,333 @@
       const first = roundResults[0];
       const target = {lat:Number(first.targetLat), lng:Number(first.targetLng)};
       if (!Number.isFinite(target.lat) || !Number.isFinite(target.lng)) return;
+      const isDuo = roomData.mode === "duos";
       const sorted = [...roundResults].sort((a, b) => (b.roundScore || 0) - (a.roundScore || 0));
       const mine = roundResults.find(r => r.uid === uid);
+      const rival = roundResults.find(r => r.uid !== uid);
+      const multiplier = Number(first.multiplier || 1);
+
+      // Remember this round for the end-of-game breakdown (replaced if the results are delivered again).
+      const historyEntry = {
+        round: activeRoundNo, target, timedOut: Boolean(mine && !mine.submitted), auto: Boolean(mine && mine.auto), multiplier,
+        entries: sorted.map(r => ({uid:r.uid, name:r.name, mine:r.uid === uid, lat:r.guessLat, lng:r.guessLng, km:r.distanceKm, points:Number(r.roundScore || 0), damage:Number(r.damage || 0), hpAfter:r.hpAfter != null ? Number(r.hpAfter) : null, auto:Boolean(r.auto)}))
+      };
+      const at = roundHistory.findIndex(h => h.round === activeRoundNo);
+      if (at >= 0) roundHistory[at] = historyEntry; else roundHistory.push(historyEntry);
+
       drawReveal(target, sorted.map(r => ({lat:r.guessLat, lng:r.guessLng, name:r.name})));
       $("roundResult").classList.add("visible");
-      const isDuo = roomData.mode === "duos";
-      $("resultEyebrow").textContent = `ROUND ${roomData.currentRound} RESULTS`;
-      $("resultHeadline").textContent = isDuo
-        ? (mine?.submitted ? `Your team was ${(mine.distanceKm || 0).toFixed(1)} km away` : "Your team did not place a pin")
-        : (mine && mine.submitted ? `${(mine.distanceKm || 0).toFixed(1)} km away` : "You did not submit a guess");
-      $("resultSubline").textContent = isDuo
-        ? `Shared team result · ${roundResults.length} teammates`
-        : `${roundResults.length} players · actual location ${target.lat.toFixed(4)}, ${target.lng.toFixed(4)}`;
+      $("resultEyebrow").textContent = `ROUND ${activeRoundNo} RESULTS`;
+      const knockout = isDuo && roundResults.some(r => Number(r.hpAfter) <= 0);
+      const gameOver = knockout || activeRoundNo >= Number(roomData.totalRounds || 0);
+
+      if (isDuo) {
+        const took = Number(mine?.damage || 0), dealt = Number(rival?.damage || 0);
+        const gap = mine && rival ? Math.abs(Number(mine.roundScore || 0) - Number(rival.roundScore || 0)) : 0;
+        $("resultHeadline").textContent = knockout
+          ? (Number(mine?.hpAfter) <= 0 ? "Knocked out!" : "Knockout! You win the duel")
+          : (!mine?.submitted ? "You did not place a pin" : (took > 0 ? `You took ${took.toLocaleString()} damage` : (dealt > 0 ? `You dealt ${dealt.toLocaleString()} damage!` : "Tie: no damage this round")));
+        $("resultSubline").textContent = `${mine && mine.submitted ? formatDistance(mine.distanceKm) + " away · " : ""}score gap ${gap.toLocaleString()}${roomData.multipliers ? ` × ${multiplier.toFixed(1)} multiplier` : ""}`;
+        $("resultLeaderboard").innerHTML = `<table class="leaderboard duel-table"><thead><tr><th>Player</th><th>Distance</th><th>Score</th><th>Damage</th><th>Health</th></tr></thead><tbody>${sorted.map(r => `<tr><td>${escapeHtml(r.name)}${r.auto ? ' <span class="tag">auto</span>' : ""}</td><td>${r.distanceKm == null ? "—" : formatDistance(r.distanceKm)}</td><td>${Number(r.roundScore || 0).toLocaleString()}</td><td class="dmg">${Number(r.damage || 0) > 0 ? "−" + Number(r.damage).toLocaleString() : "—"}</td><td>${Math.round(Number(r.hpAfter || 0)).toLocaleString()}</td></tr>`).join("")}</tbody></table>`;
+        if (lastDmgRound !== activeRoundNo) {
+          lastDmgRound = activeRoundNo;
+          if (took > 0) popDamage("me", took);
+          if (dealt > 0) popDamage("them", dealt);
+        }
+      } else {
+        $("resultHeadline").textContent = mine && mine.submitted
+          ? (mine.auto ? `${formatDistance(mine.distanceKm)} away · pin auto-submitted` : `${formatDistance(mine.distanceKm)} away`)
+          : "You did not submit a guess";
+        $("resultSubline").textContent = `${roundResults.length} players · actual location ${target.lat.toFixed(4)}, ${target.lng.toFixed(4)}`;
+        $("resultLeaderboard").innerHTML = `<table class="leaderboard"><thead><tr><th>Player</th><th>Distance</th><th>Round</th><th>Total</th></tr></thead><tbody>${sorted.map(r => `<tr><td>${escapeHtml(r.name)}${r.auto ? ' <span class="tag">auto</span>' : ""}</td><td>${r.distanceKm == null ? "—" : formatDistance(r.distanceKm)}</td><td>${Number(r.roundScore || 0).toLocaleString()}</td><td>${Number(r.totalScore || 0).toLocaleString()}</td></tr>`).join("")}</tbody></table>`;
+      }
       $("resultScore").textContent = `${Number(mine?.roundScore || 0).toLocaleString()} pts`;
-      $("resultLeaderboard").innerHTML = `<table class="leaderboard"><thead><tr><th>${isDuo ? "Teammate" : "Player"}</th><th>Distance</th><th>Round</th><th>Total</th></tr></thead><tbody>${sorted.map(r => `<tr><td>${escapeHtml(r.name)}</td><td>${r.distanceKm == null ? "—" : r.distanceKm.toFixed(1) + " km"}</td><td>${Number(r.roundScore || 0).toLocaleString()}</td><td>${Number(r.totalScore || 0).toLocaleString()}</td></tr>`).join("")}</tbody></table>`;
-      $("nextRoundBtn").textContent = roomData.currentRound >= roomData.totalRounds ? "Finish game" : "Next round";
+      $("nextRoundBtn").textContent = gameOver ? (isDuo ? "Final results" : "Finish game") : "Next round";
       $("nextRoundBtn").disabled = roomRole !== "host";
-      $("nextRoundHint").textContent = roomRole === "host" ? "The host controls what happens next." : "Waiting for the host to continue…";
+      $("nextRoundHint").textContent = roomRole === "host" ? (isDuo ? "" : "The host controls what happens next.") : (isDuo ? "" : "Waiting for the host to continue…");
       setGameStatus("Round complete");
       refreshGuessBtn();
       renderLiveLeaderboard();
+      renderDuelHud();
+      if (isDuo) scheduleAutoAdvance(gameOver);
     }
-    function renderFinishLeaderboard() {
-      const sorted = [...players].sort((a, b) => (Number(b.score || 0) - Number(a.score || 0)));
-      const mine = sorted.find(p => p.uid === uid);
-      $("finishTitle").textContent = roomCode ? `${roomData?.mode === "duos" ? "Duos" : "Room"} ${roomCode} · game complete` : "Game complete";
-      $("finishTotal").textContent = Number(mine?.score || 0).toLocaleString();
-      $("finishLeaderboard").innerHTML = `<table class="leaderboard"><thead><tr><th>Rank</th><th>Player</th><th>Total points</th></tr></thead><tbody>${sorted.map((p, i) => `<tr><td>${i + 1}</td><td>${escapeHtml(p.name || "Player")}${p.uid === roomData?.hostUid ? " (host)" : ""}</td><td>${Number(p.score || 0).toLocaleString()}</td></tr>`).join("")}</tbody></table>`;
+    // Duos run on their own: a short pause on the result screen, then the host starts the next round.
+    function scheduleAutoAdvance(gameOver) {
+      if (!roomData || advanceRound === activeRoundNo) return;
+      advanceRound = activeRoundNo;
+      clearInterval(advanceTimer);
+      advanceAt = Date.now() + (gameOver ? 6000 : DUEL_ROUND_GAP_MS);
+      const tick = () => {
+        const left = Math.max(0, Math.ceil((advanceAt - Date.now()) / 1000));
+        $("nextRoundHint").textContent = `${gameOver ? "Final results in" : "Next round in"} ${left}s`;
+        $("duelTimerText").textContent = `${left}s`;
+        $("duelTimer").classList.remove("urgent");
+        if (left <= 0) {
+          clearInterval(advanceTimer);
+          if (roomRole === "host") advanceMultiplayer().catch(err => notify(err.message, true));
+        }
+      };
+      tick();
+      advanceTimer = setInterval(tick, 500);
     }
     async function advanceMultiplayer() {
       if (roomRole !== "host" || !roomData) return;
-      if (roomData.currentRound >= roomData.totalRounds) await updateDoc(roomRef, {status:"finished"});
+      clearInterval(advanceTimer);
+      const knockout = roomData.mode === "duos" && roundResults.some(r => Number(r.hpAfter) <= 0);
+      if (knockout || roomData.currentRound >= roomData.totalRounds) await updateDoc(roomRef, {status:"finished"});
       else await startMultiplayerRound(roomData.currentRound + 1);
     }
-    function leaveRoom() {
-      clearInterval(timerHandle); stopRoomListeners();
+
+    // ---- leaving / navigation ----
+    function goHome() {
+      clearInterval(timerHandle); clearInterval(advanceTimer);
+      hideTimeUp(); applyDuelMode(false); destroyBreakMap();
+      setScreen("home");
+    }
+    async function leaveRoom() {
+      const ref = roomRef, wasLobby = roomData?.status === "lobby", wasHost = roomRole === "host", myUid = uid;
+      clearInterval(timerHandle); clearInterval(advanceTimer); stopRoomListeners();
       roomRef = null; roomCode = null; roomData = null; players = []; guesses = []; roundResults = []; roundRef = null; roomRole = "player";
       renderLiveLeaderboard();
-      setScreen("home");
+      goHome();
+      // A guest who leaves the lobby frees their seat (best effort: it depends on your Firestore rules).
+      if (ref && wasLobby && !wasHost && db && myUid) { try { await deleteDoc(doc(ref, "players", myUid)); } catch (_) {} }
+    }
+    function requestLeave() {
+      if (currentScreen === "game") {
+        $("leaveText").textContent = roomData
+          ? "You will leave the room. The others keep playing without you."
+          : "Your progress in this game will be lost.";
+        openModal("leaveModal");
+      } else if (currentScreen === "lobby" || currentScreen === "finish") {
+        if (roomData) void leaveRoom(); else goHome();
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // End-of-game breakdown (stats, per-round list and one map you can flip between rounds)
+    // ------------------------------------------------------------------
+    const sumOf = list => list.reduce((a, b) => a + b, 0);
+    function ordinal(n) { const s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
+    const mineEntry = h => (h.entries || []).find(e => e.mine) || null;
+
+    function renderFinish() {
+      const isRoom = Boolean(roomData), isDuo = roomData?.mode === "duos";
+      const rounds = [...roundHistory].sort((a, b) => a.round - b.round);
+      const me = players.find(p => p.uid === uid) || null;
+      const them = isDuo ? players.find(p => p.uid !== uid) || null : null;
+      const myPts = rounds.map(h => (mineEntry(h)?.points) || 0);
+      const total = isRoom ? (me ? Number(me.score || 0) : sumOf(myPts)) : soloScore;
+      const played = Math.max(1, rounds.length);
+      const kms = rounds.map(h => mineEntry(h)?.km).filter(k => Number.isFinite(k));
+      const stats = [];
+      let eyebrow = "Game complete", title = "Well played!", banner = "", leaderboard = "";
+
+      stats.push({v: Math.round(total / played).toLocaleString(), l: "Average / round"});
+      if (rounds.length) {
+        const best = Math.max(...myPts);
+        stats.push({v: best.toLocaleString(), l: `Best round (R${rounds[myPts.indexOf(best)].round})`});
+      }
+      if (kms.length) {
+        stats.push({v: formatDistance(Math.min(...kms)), l: "Closest guess"});
+        stats.push({v: formatDistance(sumOf(kms)), l: "Total distance"});
+      }
+
+      if (isDuo) {
+        eyebrow = "Duel complete";
+        const startHp = Number(roomData.startHealth || 10000);
+        const myHp = Math.max(0, Math.round(Number(me && me.hp != null ? me.hp : startHp)));
+        const theirHp = Math.max(0, Math.round(Number(them && them.hp != null ? them.hp : startHp)));
+        const result = myHp > theirHp ? "win" : (myHp < theirHp ? "lose" : "draw");
+        banner = `<div class="result-banner ${result}"><span>${result === "win" ? "Victory" : (result === "lose" ? "Defeat" : "Draw")}</span></div>`;
+        title = `${(me && me.name) || getPlayerName()} vs ${them ? (them.name || "Opponent") : "Opponent"}`;
+        const dealt = sumOf(rounds.map(h => sumOf(h.entries.filter(e => !e.mine).map(e => e.damage || 0))));
+        const took = sumOf(rounds.map(h => mineEntry(h)?.damage || 0));
+        stats.unshift({v: `${myHp.toLocaleString()} / ${theirHp.toLocaleString()}`, l: "Final health (you / them)"});
+        stats.push({v: dealt.toLocaleString(), l: "Damage dealt"}, {v: took.toLocaleString(), l: "Damage taken"});
+        const ranked = [...players].sort((a, b) => Number(b.hp != null ? b.hp : startHp) - Number(a.hp != null ? a.hp : startHp));
+        leaderboard = `<table class="leaderboard"><thead><tr><th>Player</th><th>Health left</th><th>Total points</th></tr></thead><tbody>${ranked.map(p => `<tr><td>${escapeHtml(p.name || "Player")}${p.uid === uid ? " (you)" : ""}</td><td>${Math.round(Number(p.hp != null ? p.hp : startHp)).toLocaleString()}</td><td>${Number(p.score || 0).toLocaleString()}</td></tr>`).join("")}</tbody></table>`;
+      } else if (isRoom) {
+        title = `Room ${roomCode} · game complete`;
+        const ranked = [...players].sort((a, b) => Number(b.score || 0) - Number(a.score || 0));
+        const myRank = ranked.findIndex(p => p.uid === uid) + 1;
+        if (myRank) stats.unshift({v: `${ordinal(myRank)} of ${ranked.length}`, l: "Your placing"});
+        leaderboard = `<table class="leaderboard"><thead><tr><th>Rank</th><th>Player</th><th>Total points</th></tr></thead><tbody>${ranked.map((p, i) => `<tr><td>${i + 1}</td><td>${escapeHtml(p.name || "Player")}${p.uid === roomData?.hostUid ? " (host)" : ""}${p.uid === uid ? " (you)" : ""}</td><td>${Number(p.score || 0).toLocaleString()}</td></tr>`).join("")}</tbody></table>`;
+      } else {
+        title = `${getPlayerName()}, well played!`;
+        const key = `crossroadsBest${soloRounds}`;
+        if (soloBestFor !== soloGameId) {            // evaluate the personal best once per game
+          const prev = Number(store.get(key) || 0);
+          soloBestFor = soloGameId; soloBestIsNew = total > prev && prev > 0; soloBestValue = Math.max(prev, total);
+          if (total > prev) store.set(key, String(total));
+        }
+        stats.push({v: soloBestValue.toLocaleString(), l: soloBestIsNew ? "New personal best!" : `Personal best (${soloRounds} ${soloRounds === 1 ? "round" : "rounds"})`});
+      }
+
+      $("finishEyebrow").textContent = eyebrow;
+      $("finishBanner").innerHTML = banner;
+      $("finishTitle").textContent = title;
+      $("finishTotal").textContent = total.toLocaleString();
+      $("finishTotalLabel").textContent = `total points · ${rounds.length} ${rounds.length === 1 ? "round" : "rounds"}`;
+      $("finishStats").innerHTML = stats.map(s => `<div class="stat"><strong>${escapeHtml(s.v)}</strong><span>${escapeHtml(s.l)}</span></div>`).join("");
+      $("finishLeaderboard").innerHTML = leaderboard;
+
+      // ---- per-round list ----
+      const list = $("roundList");
+      $("breakdown").style.display = rounds.length ? "" : "none";
+      list.innerHTML = `<div class="list-title"><span>Round breakdown</span><span class="muted small">${rounds.length} played</span></div>` + rounds.map(h => {
+        const m = mineEntry(h);
+        const pts = (m && m.points) || 0;
+        const noGuess = !m || m.lat == null;
+        const rank = h.entries.findIndex(e => e.mine) + 1;
+        let extra = `${h.target.lat.toFixed(2)}°, ${h.target.lng.toFixed(2)}°`;
+        if (isDuo) extra = (m && m.damage) ? `Took ${m.damage.toLocaleString()} dmg` : (h.entries.some(e => !e.mine && e.damage) ? `Dealt ${sumOf(h.entries.filter(e => !e.mine).map(e => e.damage || 0)).toLocaleString()} dmg` : "No damage");
+        else if (isRoom && rank) extra = `${ordinal(rank)} of ${h.entries.length}`;
+        const tags = (h.auto ? '<span class="tag">auto-submitted</span>' : "") + (noGuess ? '<span class="tag warn">no guess</span>' : "");
+        return `<button type="button" class="round-card${String(breakSelected) === String(h.round) ? " active" : ""}" data-round="${h.round}">
+          <div class="round-card-head"><span>Round ${h.round}${tags}</span><span class="pts">${pts.toLocaleString()} pts</span></div>
+          <div class="round-card-sub"><span>${noGuess ? "No pin placed" : formatDistance(m.km) + " away"}</span><span>${escapeHtml(extra)}</span></div>
+          <div class="round-bar"><i style="width:${Math.max(0, Math.min(100, pts / 50))}%"></i></div>
+        </button>`;
+      }).join("");
+      $("breakLegend").innerHTML = `<span><i style="background:#2f9b44"></i>Actual location</span><span><i style="background:#e8344e"></i>Your guess</span>${isRoom ? '<span><i style="background:#8a63ff"></i>Others (selected round)</span>' : ""}`;
+      $("breakAllBtn").classList.toggle("primary", breakSelected === "all");
+
+      // ---- map (built once per game; later re-renders keep your selection) ----
+      const key = `${roomCode || "solo"}:${soloGameId}:${rounds.length}`;
+      if (rounds.length && (breakDataKey !== key || !breakMap)) {
+        breakDataKey = key; breakSelected = "all";
+        $("breakAllBtn").classList.add("primary");
+        [80, 500].forEach(ms => setTimeout(() => { if (currentScreen === "finish") selectBreakRound(breakSelected); }, ms));
+      }
+    }
+
+    function ensureBreakMap() {
+      if (breakMap) return true;
+      try {
+        if (USE_GOOGLE_MAPS) {
+          if (!googleMapsReady || !window.google?.maps || !window.__crossroadsGoogleLibraries?.Map) return false;
+          breakMap = new window.__crossroadsGoogleLibraries.Map($("breakMap"), {
+            center:{lat:20, lng:0}, zoom:2, minZoom:1, mapTypeId:"roadmap", streetViewControl:false, mapTypeControl:false,
+            fullscreenControl:false, zoomControl:true, clickableIcons:false, gestureHandling:"greedy", keyboardShortcuts:false
+          });
+        } else {
+          if (!window.L) return false;
+          breakMap = L.map("breakMap", {worldCopyJump:true, zoomControl:true, minZoom:2}).setView([20, 0], 2);
+          L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            maxZoom:19, attribution:"&copy; <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\">OpenStreetMap</a>"
+          }).addTo(breakMap);
+        }
+        return true;
+      } catch (error) {
+        console.error("Could not create the breakdown map:", error);
+        breakMap = null; return false;
+      }
+    }
+    function destroyBreakMap() {
+      clearBreakLayers();
+      if (breakMap && !USE_GOOGLE_MAPS && typeof breakMap.remove === "function") { try { breakMap.remove(); } catch (_) {} }
+      breakMap = null; breakDataKey = ""; breakSelected = "all";
+      const el = $("breakMap"); if (el) el.innerHTML = "";
+    }
+    function clearBreakLayers() {
+      breakLayers.forEach(layer => { try { if (USE_GOOGLE_MAPS) layer.setMap(null); else if (breakMap) breakMap.removeLayer(layer); } catch (_) {} });
+      breakLayers = [];
+    }
+    function addBreakPin(lat, lng, fill, opts = {}) {
+      const {flag = false, label = "", title = ""} = opts;
+      if (USE_GOOGLE_MAPS) breakLayers.push(new google.maps.Marker({position:{lat, lng}, map:breakMap, title, icon:googlePinIcon(fill, flag, label), zIndex:flag ? 10 : 5}));
+      else breakLayers.push(L.marker([lat, lng], {icon:leafletPinIcon(fill, flag, label), title, zIndexOffset:flag ? 1000 : 0}).addTo(breakMap));
+    }
+    function addBreakLine(a, b, color) {
+      if (USE_GOOGLE_MAPS) {
+        breakLayers.push(new google.maps.Polyline({
+          path:[{lat:a.lat, lng:a.lng}, {lat:b.lat, lng:b.lng}], map:breakMap, strokeOpacity:0,
+          icons:[{icon:{path:"M 0,-1 0,1", strokeOpacity:1, strokeColor:color, scale:3}, offset:"0", repeat:"14px"}]
+        }));
+      } else {
+        breakLayers.push(L.polyline([[a.lat, a.lng], [b.lat, b.lng]], {color, weight:3, dashArray:"6 8", opacity:.95}).addTo(breakMap));
+      }
+    }
+    function refreshBreakSize() {
+      if (!breakMap) return;
+      if (USE_GOOGLE_MAPS && window.google?.maps) window.google.maps.event.trigger(breakMap, "resize");
+      else if (breakMap.invalidateSize) breakMap.invalidateSize({pan:false});
+    }
+    function fitBreak(points) {
+      if (!breakMap || !points.length) return;
+      const lats = points.map(p => p.lat), lngs = points.map(p => p.lng);
+      const spread = Math.max(Math.max(...lats) - Math.min(...lats), Math.max(...lngs) - Math.min(...lngs));
+      if (points.length < 2 || spread < 0.01) {
+        const p = points[0];
+        if (USE_GOOGLE_MAPS) { breakMap.setCenter({lat:p.lat, lng:p.lng}); breakMap.setZoom(points.length < 2 ? 5 : 14); }
+        else breakMap.setView([p.lat, p.lng], points.length < 2 ? 5 : 14);
+        return;
+      }
+      if (USE_GOOGLE_MAPS) {
+        const bounds = new google.maps.LatLngBounds();
+        points.forEach(p => bounds.extend({lat:p.lat, lng:p.lng}));
+        breakMap.fitBounds(bounds, 60);
+      } else {
+        breakMap.fitBounds(points.map(p => [p.lat, p.lng]), {padding:[50, 50], maxZoom:12});
+      }
+    }
+    // sel is a round number, or "all" for an overview of every round.
+    function selectBreakRound(sel) {
+      breakSelected = sel;
+      document.querySelectorAll("#roundList .round-card").forEach(c => c.classList.toggle("active", c.dataset.round === String(sel)));
+      $("breakAllBtn").classList.toggle("primary", sel === "all");
+      if (!ensureBreakMap()) return;
+      refreshBreakSize();
+      clearBreakLayers();
+      const rounds = [...roundHistory].sort((a, b) => a.round - b.round);
+      const pts = [];
+      const GUESS = "#e8344e", TARGET = "#2f9b44", OTHER = "#8a63ff", LINE = "#3f2a9e";
+      if (sel === "all") {
+        rounds.forEach(h => {
+          const m = mineEntry(h);
+          addBreakPin(h.target.lat, h.target.lng, TARGET, {label:String(h.round), title:`Round ${h.round}: actual location`});
+          pts.push(h.target);
+          if (m && m.lat != null && m.lng != null) {
+            addBreakLine(h.target, m, LINE);
+            addBreakPin(m.lat, m.lng, GUESS, {label:String(h.round), title:`Round ${h.round}: your guess`});
+            pts.push({lat:m.lat, lng:m.lng});
+          }
+        });
+      } else {
+        const h = rounds.find(x => x.round === Number(sel));
+        if (!h) return;
+        addBreakPin(h.target.lat, h.target.lng, TARGET, {flag:true, title:"Actual location"});
+        pts.push(h.target);
+        h.entries.forEach(e => {
+          if (e.lat == null || e.lng == null) return;
+          addBreakLine(h.target, e, LINE);
+          addBreakPin(e.lat, e.lng, e.mine ? GUESS : OTHER, {title:e.mine ? "Your guess" : (e.name || "Guess")});
+          pts.push({lat:e.lat, lng:e.lng});
+        });
+      }
+      fitBreak(pts);
+    }
+    async function copyResults() {
+      const isRoom = Boolean(roomData), isDuo = roomData?.mode === "duos";
+      const rounds = [...roundHistory].sort((a, b) => a.round - b.round);
+      const me = players.find(p => p.uid === uid);
+      const total = isRoom ? Number(me?.score || 0) : soloScore;
+      const lines = [`🌍 Crossroads · ${isDuo ? "Duos" : (isRoom ? "Room " + roomCode : "Singleplayer")}`, `${total.toLocaleString()} points over ${rounds.length} rounds`];
+      rounds.forEach(h => {
+        const m = mineEntry(h);
+        lines.push(`R${h.round}: ${((m && m.points) || 0).toLocaleString()} pts · ${m && m.km != null ? formatDistance(m.km) : "no guess"}`);
+      });
+      const text = lines.join("\n");
+      try { await navigator.clipboard.writeText(text); notify("Results copied to your clipboard."); return; } catch (_) {}
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        const ok = document.execCommand("copy");
+        ta.remove();
+        notify(ok ? "Results copied to your clipboard." : "Copy is blocked here. Select and copy manually.", !ok);
+      } catch (_) { notify("Copy is blocked in this browser view.", true); }
     }
 
     // ------------------------------------------------------------------
@@ -1613,9 +2269,36 @@
     document.querySelectorAll("[data-close-modal]").forEach(b => b.addEventListener("click", closeModals));
     document.querySelectorAll(".modal-backdrop").forEach(m => m.addEventListener("pointerdown", e => { if (e.target === m) closeModals(); }));
     window.addEventListener("keydown", e => { if (e.key === "Escape") closeModals(); });
-    $("roundCount").addEventListener("change", updateSettingsSummary);
-    $("roundSeconds").addEventListener("change", updateSettingsSummary);
+    // Settings are plain text inputs. Digits-only fields are filtered as you type; everything is
+    // clamped to a sensible range when you leave the field, so a bad value can never start a game.
+    for (const id of ["roundCount", "duoHealth", "duoMaxRounds"]) {
+      $(id).addEventListener("input", e => { e.target.value = e.target.value.replace(/[^\d]/g, ""); updateSettingsSummary(); });
+      $(id).addEventListener("change", normalizeSettings);
+      $(id).addEventListener("blur", normalizeSettings);
+    }
+    $("roundSeconds").addEventListener("input", e => {
+      e.target.classList.toggle("invalid", e.target.value.trim() !== "" && !Number.isFinite(parseSecondsStrict(e.target.value)));
+      updateSettingsSummary();
+    });
+    $("roundSeconds").addEventListener("change", normalizeSettings);
+    $("roundSeconds").addEventListener("blur", normalizeSettings);
+    $("unitsSelect").addEventListener("change", normalizeSettings);
+    $("duoMultipliers").addEventListener("change", normalizeSettings);
+    for (const id of ["roundCount", "roundSeconds", "duoHealth", "duoMaxRounds"]) {
+      $(id).addEventListener("keydown", e => { if (e.key === "Enter") { normalizeSettings(); closeModals(); } });
+    }
     $("playerName").addEventListener("change", getPlayerName);
+
+    // Navigation: a back/home button on every screen
+    $("backBtn").addEventListener("click", requestLeave);
+    $("gameBackBtn").addEventListener("click", requestLeave);
+    $("leaveConfirmBtn").addEventListener("click", () => { closeModals(); if (roomData) void leaveRoom(); else goHome(); });
+    $("roundList").addEventListener("click", e => {
+      const card = e.target.closest(".round-card");
+      if (card) selectBreakRound(Number(card.dataset.round));
+    });
+    $("breakAllBtn").addEventListener("click", () => selectBreakRound("all"));
+    $("copyResultsBtn").addEventListener("click", copyResults);
 
     $("startRoomBtn").addEventListener("click", () => startMultiplayerRound(1).catch(error => notify(error.message, true)));
     $("copyRoomCodeBtn").addEventListener("click", async () => { try { await navigator.clipboard.writeText(roomCode); notify("Room code copied."); } catch { notify("Room code: " + roomCode); } });
@@ -1642,42 +2325,47 @@
     // On touch screens there is no hover: a tap on the mini map peeks it open.
     $("mapDock").addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") mapWrap.classList.add("peek"); });
     $("gameStage").addEventListener("pointerdown", e => { if (!mapWrap.contains(e.target)) mapWrap.classList.remove("peek"); });
-    mapWrap.addEventListener("transitionend", refreshMapSize);
-    $("mapDock").addEventListener("transitionend", refreshMapSize);
+    // Only react to the map box's OWN size transition. transitionend bubbles, so child elements
+    // (Google Maps controls, tiles) used to retrigger a resize on every hover or click-and-hold.
+    mapWrap.addEventListener("transitionend", e => { if (e.target === mapWrap && e.propertyName === "width") refreshMapSize(); });
+    $("mapDock").addEventListener("transitionend", e => { if (e.target === $("mapDock") && e.propertyName === "height") refreshMapSize(); });
 
-    $("clearGuessBtn").addEventListener("click", async () => {
+    $("clearGuessBtn").addEventListener("click", () => {
       if (roomData && guesses.some(g => g.uid === uid)) return;
-      if (roomData?.mode === "duos" && guesses.length > 0) { notify("Your teammate has already locked the shared guess."); return; }
-      if (roomData?.mode === "duos" && roundRef) {
-        try { await deleteDoc(doc(roundRef, "teamGuess", "shared")); } catch (error) { notify("Could not clear shared pin: " + error.message, true); }
-      }
       removeGuessMarker();
-      currentGuess = null; teamGuessData = null;
+      currentGuess = null;
       $("controlHint").textContent = "Pin cleared. Click the map to place a new guess.";
       refreshGuessBtn();
     });
     $("guessBtn").addEventListener("click", () => roomData ? submitMultiplayerGuess() : submitSoloGuess());
     window.addEventListener("keydown", e => {
-      if (e.key === "Enter" && currentScreen === "game" && !$("guessBtn").disabled && document.activeElement?.tagName !== "BUTTON") $("guessBtn").click();
+      if (e.key !== "Enter" || currentScreen !== "game") return;
+      const onButton = document.activeElement?.tagName === "BUTTON" || document.activeElement?.tagName === "INPUT";
+      if (onButton) return;
+      if (!$("guessBtn").disabled) $("guessBtn").click();
+      else if ($("roundResult").classList.contains("visible") && !$("nextRoundBtn").disabled) $("nextRoundBtn").click();
     });
     $("nextRoundBtn").addEventListener("click", () => {
       if (roomData) advanceMultiplayer().catch(err => notify(err.message, true));
       else if (soloRound >= soloRounds) finishSoloGame();
       else startSoloRound();
     });
-    $("homeBtn").addEventListener("click", () => { leaveRoom(); setScreen("home"); });
+    $("homeBtn").addEventListener("click", () => { if (roomData) void leaveRoom(); else goHome(); });
 
     // ------------------------------------------------------------------
     // Boot. Nothing here may block solo play: Firebase and the globe load in parallel.
     // ------------------------------------------------------------------
     async function boot() {
-      window.__wgBooted = true;
-      const savedName = store.get("worldGuesserName") || store.get("crossroadsGeoName");
+      window.__wgBooted = true; window.__wgBootAt = Date.now();
+      const savedName = store.get("crossroadsName") || store.get("crossroadsGeoName");
       if (savedName) $("playerName").value = savedName;
-      const savedRounds = store.get("worldGuesserRounds"), savedSeconds = store.get("worldGuesserSeconds");
-      if (savedRounds && [...$("roundCount").options].some(o => o.value === savedRounds)) $("roundCount").value = savedRounds;
-      if (savedSeconds && [...$("roundSeconds").options].some(o => o.value === savedSeconds)) $("roundSeconds").value = savedSeconds;
-      updateSettingsSummary();
+      // Restore saved settings (older saved values such as "5" or "90" are still valid text).
+      const restore = (id, key) => { const v = store.get(key); if (v != null && v !== "") $(id).value = v; };
+      restore("roundCount", "crossroadsRounds"); restore("roundSeconds", "crossroadsSeconds");
+      restore("duoHealth", "crossroadsHealth"); restore("duoMaxRounds", "crossroadsDuoRounds");
+      if (store.get("crossroadsMult") === "0") $("duoMultipliers").checked = false;
+      if (store.get("crossroadsUnits") === "mi") $("unitsSelect").value = "mi";
+      normalizeSettings();
       updateCompassHeading(0);
       showSetupStatus();
       renderLiveLeaderboard();
